@@ -482,6 +482,19 @@ async function commitPage(slug, files) {
   await api(`${R}/git/refs/heads/main`, { method: 'PATCH', body: JSON.stringify({ sha: c.body.sha, force: true }) });
   return c.body.sha;
 }
+/* after a publish, GitHub Pages sometimes needs a moment (and occasionally a
+   second build) before the new path answers. Watch the live URL quietly and
+   only speak up if it is still not up after a minute. */
+async function watchLive(url) {
+  for (let i = 0; i < 10; i++) {
+    await new Promise(r => setTimeout(r, 6000));
+    try {
+      const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) return;
+    } catch (e) {}
+  }
+  toast('الصفحة اتنشرت، بس جيت هاب لسه بيجهّزها — افتحها كمان دقيقة.', 6000);
+}
 async function readPage(slug) {
   const r = await ghRead(`/repos/${GH_OWNER}/${GH_REPO}/contents/${slug}/data.json?ref=main`);
   if (r.status === 200 && r.body && r.body.content) return JSON.parse(unb64(r.body.content));
@@ -618,6 +631,7 @@ async function publish() {
     $('live').href = url; $('live').textContent = url;
     $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(name0() + '\n' + url);
     $('out').classList.add('on');
+    watchLive(url);
     save();
     if ($('pagesModal').classList.contains('on')) openPages();
   } catch (e) {

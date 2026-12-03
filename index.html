@@ -244,6 +244,12 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
       <div class="bd">
         <label>آخر جزء من الرابط <span class="opt">إنجليزي</span></label>
         <div class="urlbox"><span>moamr535-max.github.io/demos/</span><input type="text" id="slug" placeholder="atlas-gym" dir="ltr"></div>
+        <label id="realRow" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border:1px solid #E4E0D6;border-radius:12px;background:#FBFAF6;cursor:pointer">
+          <input type="checkbox" id="realPage" style="margin-top:3px;width:16px;height:16px;accent-color:#0F6B5C;flex:0 0 auto">
+          <span style="font-size:.8rem;line-height:1.6"><b style="display:block;font-size:.84rem">دي صفحة عميل حقيقي</b>
+          <small style="color:#7B8A75;font-size:.74rem">هتتشال منها عبارة «صفحة تجريبية للعرض» والأقسام اللي فيها محتوى تجريبي. سيبها فاضية لو دي صفحة عرض هتبعتها لحد.</small></span>
+        </label>
+        <div class="hint" id="realLocked" hidden>الصفحة دي العميل حفظ فيها بياناته، فمش هينفع ترجع صفحة عرض تاني.</div>
         <button class="btn btn-p btn-block" id="pub" style="margin-top:12px">انشر الصفحة</button>
         <div class="out" id="out"><div class="t">✓ اتنشرت</div><a id="live" target="_blank" rel="noopener"></a>
           <div class="acts"><button class="btn btn-o btn-sm" id="copy">انسخ الرابط</button><a class="btn btn-g btn-sm" id="waShare" target="_blank" rel="noopener">ابعتها واتساب</a><button class="btn btn-g btn-sm" id="dl">نزّل HTML</button></div>
@@ -280,7 +286,7 @@ import { PROFILES, THEMES, FONTS, RADII, SECTIONS, defaultData, renderSite } fro
 const $ = id => document.getElementById(id);
 const KEY = 'zakio_gen_v2';
 const S = defaultData();
-let slugLocked = false, saveTimer = 0;
+let slugLocked = false, realLocked = false, saveTimer = 0;
 
 /* ---------- state ---------- */
 function load() {
@@ -324,6 +330,10 @@ function paint() {
   $('subSlug').textContent = S.slug ? '/' + S.slug : 'لسه بدون رابط';
   $('subTok').textContent = localStorage.getItem('gh_token') ? 'التوكن محفوظ ✓' : 'التوكن مش محفوظ';
   $('subPhoto').textContent = S.photo ? 'فيه صورة' : 'بدون صورة';
+  $('realPage').checked = !!S.real;
+  $('realPage').disabled = !!realLocked;
+  $('realRow').style.opacity = realLocked ? '.7' : '1';
+  $('realLocked').hidden = !realLocked;
   $('thumb').classList.toggle('on', !!S.photo);
   if (S.photo) $('thumbImg').src = S.photo;
   const p = PROFILES[S.type] || PROFILES.service;
@@ -347,7 +357,8 @@ function currentServices() {
 
 /* ---------- preview ---------- */
 function data() {
-  return Object.assign({}, S, { services: S.services || null });
+  /* demo wording only while the page is a demo; `real` is his publish choice */
+  return Object.assign({}, S, { services: S.services || null, demo: !S.real });
 }
 function build() {
   $('frame').srcdoc = renderSite(data());
@@ -372,6 +383,11 @@ $('phone').addEventListener('input', e => {
   S.phoneText = e.target.value.trim();
   S.phone = digits.length > 11 && digits.startsWith('0') ? '20' + digits.slice(1) : digits;
   refresh();
+});
+$('realPage').addEventListener('change', e => {
+  S.real = realLocked ? true : e.target.checked;
+  e.target.checked = S.real;
+  build(); debounce(save);
 });
 $('slug').addEventListener('input', e => { slugLocked = true; S.slug = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'); build(); debounce(save); });
 document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { S.theme = b.dataset.th; S.color = ''; const t = THEMES[b.dataset.th]; S.font = t.font; S.radius = t.radius; refresh(); });
@@ -570,6 +586,9 @@ async function openPage(slug) {
     const rph = String(S.photo || '');
     if (rph && rph.indexOf('data:') !== 0 && rph.indexOf('http') !== 0) S.photo = `https://moamr535-max.github.io/demos/${slug}/${rph}`;
     slugLocked = true;
+    /* a page the client has saved can never be turned back into a demo */
+    S.real = rec.data.demo === false;
+    realLocked = S.real;
     $('pagesModal').classList.remove('on');
     $('pagesModal').setAttribute('aria-hidden', 'true');
     refresh();
@@ -629,6 +648,7 @@ async function publish() {
   try {
     if (!($('token').value || localStorage.getItem('gh_token') || '').trim()) throw new Error('محتاج تحفظ توكن جيت هاب الأول — في آخر اللوحة تحت.');
     if (!S.name.trim()) throw new Error('اكتب اسم النشاط الأول.');
+    if (realLocked) S.real = true;
     if (!S.phone.replace(/\D/g, '')) throw new Error('اكتب رقم الواتساب.');
     const ph = String(S.photo || '');
     let photoPath = '', photoFile = null;
@@ -652,6 +672,7 @@ async function publish() {
     $('live').href = url; $('live').textContent = url;
     $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(name0() + '\n' + url);
     slugLocked = true;            /* same URL on every later publish of this page */
+    realLocked = realLocked || !!S.real;   /* the choice sticks, like the slug */
     $('out').classList.add('on');
     watchLive(url);
     save();

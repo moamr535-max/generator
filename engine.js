@@ -77,7 +77,8 @@ export const SECTIONS = [
 export function defaultData(type = 'clinic') {
   return { name:'', type, city:'', phone:'', phoneText:'', address:'', hours:'', slug:'',
     theme:'split', color:'', font:'cairo', radius:'soft', h1:'', sub:'', cta:'', badge:'', photo:'',
-    services:null, sections:{ services:true, why:true, steps:true, reviews:true, band:true, faq:true } };
+    services:null, sections:{ services:true, why:true, steps:true, reviews:true, band:true, faq:true },
+    real:false };
 }
 
 

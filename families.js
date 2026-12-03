@@ -112,7 +112,7 @@ ${c.sec.steps ? `<section><div class="wrap"><div class="head"><div class="eb">ا
 ${c.sec.reviews ? `<section><div class="wrap"><div class="head"><div class="eb">آراء العملاء</div><h2>كلام من اللي جرّبوا</h2></div><div class="revs">${c.revs}</div></div></section>` : ''}
 ${c.sec.band ? `<section><div class="wrap"><div class="band"><h2>${c.esc(c.bookingTitle)}</h2><p>${c.T(c.bookingText)}</p><a class="btn" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">كلمنا على واتساب</a></div></div></section>` : ''}
 ${c.sec.faq ? `<section><div class="wrap"><div class="head"><div class="eb">أسئلة متكررة</div><h2>أسئلة بتتكرر</h2></div><div class="faq">${c.faq}</div></div></section>` : ''}
-<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div></div></footer>
+<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} ${c.demo ? '— صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.' : ''}</div></div></footer>
 ${stickyBar(c)}
 </body></html>`;
 
@@ -207,7 +207,7 @@ ${c.sec.steps ? `<section><div class="wrap"><div class="head"><div class="eb">PR
 ${c.sec.reviews ? `<section><div class="wrap"><figure class="quote"><blockquote>«${c.esc(c.rev1[0])}»</blockquote><figcaption><b>${c.esc(c.rev1[1])}</b> — ${c.esc(c.rev1[2])}</figcaption></figure></div></section>` : ''}
 ${c.sec.band ? `<div class="band"><div class="wrap"><div><h2>${c.esc(c.bookingTitle)}</h2><p>${c.T(c.bookingText)}</p></div><a class="btn" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">كلمنا على واتساب</a></div></div>` : ''}
 ${c.sec.faq ? `<section><div class="wrap"><div class="head"><div class="eb">FAQ</div><h2>أسئلة بتتكرر</h2></div><div class="faq">${c.faq}</div></div></section>` : ''}
-<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div></div></footer>
+<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} ${c.demo ? '— صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.' : ''}</div></div></footer>
 ${stickyBar(c)}
 </body></html>`;
 
@@ -294,12 +294,12 @@ footer p,footer a{font-size:.84rem;line-height:2}
 ${c.sec.services ? `<section id="services"><div class="wrap"><div class="head"><h2>${c.esc(c.servicesTitle)}</h2><div class="eb">الخدمات</div></div><table class="table">${c.svcRows}</table></div></section>` : ''}
 ${c.sec.why ? `<section><div class="wrap"><div class="head"><h2>${c.esc(c.whyTitle)}</h2><div class="eb">ليه إحنا</div></div><div class="why">${c.whyRows}</div></div></section>` : ''}
 ${c.sec.steps ? `<section><div class="wrap"><div class="head"><h2>${c.esc(c.stepsTitle)}</h2><div class="eb">الخطوات</div></div><div class="steps">${c.steps}</div></div></section>` : ''}
-<section><div class="wrap"><div class="head"><h2>من شغلنا</h2><div class="eb">معرض</div></div><div class="gallery">${c.gallery}</div></div></section>
+${c.demo ? `<section><div class="wrap"><div class="head"><h2>من شغلنا</h2><div class="eb">معرض</div></div><div class="gallery">${c.gallery}</div></div></section>` : ''}
 ${c.sec.reviews ? `<section><div class="wrap"><figure class="pull"><blockquote>«${c.esc(c.rev1[0])}»</blockquote><figcaption>${c.esc(c.rev1[1])} — ${c.esc(c.rev1[2])}</figcaption></figure></div></section>` : ''}
 <section><div class="wrap"><div class="head"><h2>الأسعار</h2><div class="eb">باقات</div></div><div class="pricing">${c.pricing}</div></div></section>
 ${c.sec.band ? `<div class="band"><div class="wrap"><h2>${c.esc(c.bookingTitle)}</h2><a class="btn btn-p" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">${c.esc(c.cta)}</a></div></div>` : ''}
 ${c.sec.faq ? `<section><div class="wrap"><div class="head"><h2>أسئلة بتتكرر</h2><div class="eb">أسئلة</div></div><div class="faq">${c.faq}</div></div></section>` : ''}
-<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div></div></footer>
+<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} ${c.demo ? '— صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.' : ''}</div></div></footer>
 ${stickyBar(c)}
 </body></html>`;
 
@@ -385,7 +385,7 @@ ${c.sec.steps ? `<section><div class="wrap"><div class="head"><div class="eb">ا
 ${c.sec.reviews ? `<section><div class="wrap"><div class="head"><div class="eb">آراء العملاء</div><h2>كلام من اللي جرّبوا</h2></div><div class="stack">${c.revsStack}</div></div></section>` : ''}
 ${c.sec.band ? `<section style="padding-top:0"><div class="wrap"><div class="band"><h2>${c.esc(c.bookingTitle)}</h2><p>${c.T(c.bookingText)}</p><a class="btn" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">كلمنا على واتساب</a></div></div></section>` : ''}
 ${c.sec.faq ? `<section><div class="wrap"><div class="head"><div class="eb">أسئلة متكررة</div><h2>أسئلة بتتكرر</h2></div><div class="faq">${c.faq}</div></div></section>` : ''}
-<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div></div></footer>
+<footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} ${c.demo ? '— صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.' : ''}</div></div></footer>
 ${stickyBar(c)}
 </body></html>`;
 
@@ -572,7 +572,7 @@ ${c.sec.services ? `<section id="plans" style="background:var(--soft)"><div clas
   <div class="f4grid">${c.feat4}</div>
 </div></section>
 <section id="team" style="background:var(--soft)"><div class="wrap">
-  <div class="shead"><div class="eb">THE PEOPLE</div><h2>الفريق اللي هيمشي معاك</h2><p>أسماء توضيحية — تُستبدل بفريق النشاط الفعلي.</p></div>
+  <div class="shead"><div class="eb">THE PEOPLE</div><h2>الفريق اللي هيمشي معاك</h2>${c.demo ? '<p>أسماء توضيحية — تُستبدل بفريق النشاط الفعلي.</p>' : ''}</div>
   <div class="tgrid">${c.team}</div>
 </div></section>
 <section id="gallery"><div class="wrap">
@@ -614,7 +614,7 @@ ${c.sec.faq ? `<section id="faq"><div class="wrap">
     <div><b>روابط</b><p><a href="#about">عن الجيم</a><br><a href="#plans">الاشتراكات</a><br><a href="#team">المدربون</a></p></div>
     <div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a><br>${c.footerLine}</p></div>
   </div>
-  <div class="copy">© ${c.year} ${c.esc(c.name)} — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div>
+  <div class="copy">© ${c.year} ${c.esc(c.name)} ${c.demo ? '— صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.' : ''}</div>
 </div></footer>
 ${stickyBar(c)}
 <script>
@@ -789,9 +789,9 @@ footer .copy{text-align:center;font-size:.73rem;padding-top:18px;opacity:.7}
       <h1>${c.T(c.h1b)} <em>${c.esc(c.city)}</em></h1>
       <p class="lead">${c.T(c.sub)}</p>
       <div class="hbtns"><a class="btn btn-p" href="#booking">${c.esc(c.cta)}</a><a class="btn btn-o" href="#services">${c.esc(c.cta2)}</a></div>
-      <div class="hnote">صفحة تجريبية للعرض — الأسماء والأسعار توضيحية.</div>
+      ${c.demo ? '<div class="hnote">صفحة تجريبية للعرض — الأسماء والأسعار توضيحية.</div>' : ''}
     </div>
-    <div class="hero-media">${c.photoWide}<div class="float"><b>★ ٤.٩</b><small>تقييم توضيحي للعرض</small></div></div>
+    <div class="hero-media">${c.photoWide}${c.demo ? '<div class="float"><b>★ ٤.٩</b><small>تقييم توضيحي للعرض</small></div>' : ''}</div>
   </div>
 </div></section>
 <div class="icons-strip"><div class="wrap in">${c.feat4}</div></div>
@@ -806,7 +806,7 @@ footer .copy{text-align:center;font-size:.73rem;padding-top:18px;opacity:.7}
   </div>
 </div></section>
 ${c.sec.services ? `<section id="services" class="soft"><div class="wrap">
-  <div class="shead"><div class="eb">الخدمات</div><h2>${c.esc(c.servicesTitle)}</h2><p>خدمات توضيحية للعرض — تُستبدل بخدمات النشاط الفعلية قبل النشر.</p></div>
+  <div class="shead"><div class="eb">الخدمات</div><h2>${c.esc(c.servicesTitle)}</h2>${c.demo ? '<p>خدمات توضيحية للعرض — تُستبدل بخدمات النشاط الفعلية قبل النشر.</p>' : ''}</div>
   <div class="sgrid">${c.list.map((x, i) => `<article class="scard"><div class="ic">${c.svg(c.type, i)}</div><h3>${c.esc(x.t)}</h3><p>${c.esc(x.x)}${x.price ? ` <span class="sprice">${c.esc(x.price)}</span>` : ''}</p>${c.act(i, x.t)}</article>`).join('')}</div>
 </div></section>` : ''}
 ${c.sec.why ? `<section><div class="wrap">
@@ -819,14 +819,14 @@ ${c.sec.why ? `<section><div class="wrap">
     <div>
       <div class="shead" style="margin-bottom:14px"><div class="eb">الفريق</div><h2>رعاية تبدأ بالثقة</h2></div>
       <div class="meta"><span><b>الاسم:</b> ${c.esc(c.name)} — المسؤول</span><span><b>التخصص:</b> يُضاف التخصص الفعلي</span><span><b>سنوات الخبرة:</b> تُضاف بعد التحقق</span></div>
-      <p style="font-size:.88rem;color:var(--mute);line-height:1.95">السيرة المهنية والنهج في التعامل مع الحالات تُكتب هنا قبل النشر — النص الحالي توضيحي.</p>
+      ${c.demo ? '<p style="font-size:.88rem;color:var(--mute);line-height:1.95">السيرة المهنية والنهج في التعامل مع الحالات تُكتب هنا قبل النشر — النص الحالي توضيحي.</p>' : ''}
       <div style="margin-top:22px"><a class="btn btn-p" href="${c.waLink('السلام عليكم، عايز أستشير في ' + c.name)}">احجز استشارتك</a></div>
     </div>
   </div>
 </div></section>
 <section id="gallery"><div class="wrap">
-  <div class="shead"><div class="eb">المعرض</div><h2>صور من المكان</h2><p>صور توضيحية للعرض.</p></div>
-  <div class="ggrid">${['صورة توضيحية للمكان','صورة توضيحية للتجهيزات','صورة توضيحية للفريق'].map((t, i) => `<figure class="gtile"><div class="gph">${String(i + 1).padStart(2, '0')}</div><figcaption>${t}</figcaption></figure>`).join('')}</div>
+  <div class="shead"><div class="eb">المعرض</div><h2>صور من المكان</h2>${c.demo ? '<p>صور توضيحية للعرض.</p>' : ''}</div>
+  <div class="ggrid">${c.demo ? ['صورة توضيحية للمكان','صورة توضيحية للتجهيزات','صورة توضيحية للفريق'].map((t, i) => `<figure class="gtile"><div class="gph">${String(i + 1).padStart(2, '0')}</div><figcaption>${t}</figcaption></figure>`).join('') : ''}</div>
 </div></section>
 ${c.sec.reviews ? `<section class="soft"><div class="wrap">
   <div class="shead"><div class="eb">تجارب العملاء</div><h2>كلام من تعامل معانا</h2><p>مراجعات توضيحية — لا تُنشر إلا بموافقة أصحابها.</p></div>
@@ -859,7 +859,7 @@ ${c.sec.reviews ? `<section class="soft"><div class="wrap">
     <div class="cbox"><b>واتساب</b><span dir="ltr">${c.esc(c.phoneText)}</span></div>
     <div class="cbox"><b>المواعيد</b><span>${c.esc(c.hoursLine.replace('المواعيد: ', '').replace('<br>', '')) || 'يومياً ١٠ ص — ١٠ م'}</span></div>
   </div>
-  <div class="map">الخريطة توضيحية للعرض — تُضاف بعد تحديد العنوان الفعلي.</div>
+  ${c.demo ? '<div class="map">الخريطة توضيحية للعرض — تُضاف بعد تحديد العنوان الفعلي.</div>' : ''}
 </div></section>
 ${c.sec.faq ? `<section id="faq"><div class="wrap">
   <div class="shead"><div class="eb">الأسئلة الشائعة</div><h2>أسئلة بنسمعها كتير</h2></div>
@@ -872,7 +872,7 @@ ${c.sec.faq ? `<section id="faq"><div class="wrap">
     <div><b>روابط سريعة</b><p><a href="#about">عن العيادة</a><br><a href="#services">خدماتنا</a><br><a href="#booking">احجز موعدك</a></p></div>
     <div><b>التواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a><br>${c.footerLine}</p></div>
   </div>
-  <div class="copy">© ${c.year} ${c.esc(c.name)} — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div>
+  <div class="copy">© ${c.year} ${c.esc(c.name)} ${c.demo ? '— صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.' : ''}</div>
 </div></footer>
 ${stickyBar(c)}
 <script>

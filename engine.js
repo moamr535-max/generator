@@ -159,17 +159,19 @@ export function renderSite(d) {
     .map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
   const overlap = [['٦','سنين خبرة'],['١٢٤٠','عميل'],['٤.٩','تقييم']]
     .map(([b, s]) => `<div class="ov"><b>${b}</b><small>${s}</small></div>`).join('');
-  const gallery = ['صورة ١','صورة ٢','صورة ٣'].map(t => `<div>${t}</div>`).join('');
+  const demo = d.demo !== false;
+  if (!demo) sec.reviews = false;   /* the seeded reviews are demo content */
+  const gallery = demo ? ['صورة ١','صورة ٢','صورة ٣'].map(t => `<div>${t}</div>`).join('') : '';
   const pricing = [['الأساسي','٥٠٠','جنيه / شهر',['الخدمة الأساسية','متابعة على الواتساب']],
                    ['المتوسط','٩٠٠','جنيه / شهر',['كل الخدمات','أولوية في المواعيد','تقرير شهري']],
                    ['الكامل','١٤٠٠','جنيه / شهر',['كل حاجة','متابعة أسبوعية','دعم مباشر']]]
     .map(([n, pr, per, items]) => `<div class="plan"><div class="pn">${n}</div><div class="pr">${pr} <small>${per}</small></div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('');
   const feat4 = [...p.why, ['رد سريع على الواتساب','بنرد على استفسارك في نفس يوم التواصل.']].slice(0, 4)
     .map(([t, x], i) => `<div class="f4"><div class="f4ic">${svg(d.type, i)}</div><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('');
-  const team = [['أحمد سامي','المؤسس والمسؤول'],['منة الله حسن','استشاري أول'],['كريم فؤاد','مسؤول المتابعة']]
-    .map(([n, ro], i) => `<article class="tcard"><div class="tph"><span>${esc(n.charAt(0))}</span><em>صورة توضيحية</em></div><div class="tb"><b>${esc(n)}</b><small>${esc(ro)}</small><a href="${waLink('السلام عليكم، عايز أتكلم مع ' + n)}">كلم الفريق</a></div></article>`).join('');
-  const gal4 = ['داخل المكان','التجهيزات','فريق العمل','تفاصيل من الشغل']
-    .map((t, i) => `<figure class="gtile"><div class="gph"><span>${String(i + 1).padStart(2, '0')}</span></div><figcaption>${t}</figcaption></figure>`).join('');
+  const team = demo ? [['أحمد سامي','المؤسس والمسؤول'],['منة الله حسن','استشاري أول'],['كريم فؤاد','مسؤول المتابعة']]
+    .map(([n, ro], i) => `<article class="tcard"><div class="tph"><span>${esc(n.charAt(0))}</span>${demo ? '<em>صورة توضيحية</em>' : ''}</div><div class="tb"><b>${esc(n)}</b><small>${esc(ro)}</small><a href="${waLink('السلام عليكم، عايز أتكلم مع ' + n)}">كلم الفريق</a></div></article>`).join('') : '';
+  const gal4 = demo ? ['داخل المكان','التجهيزات','فريق العمل','تفاصيل من الشغل']
+    .map((t, i) => `<figure class="gtile"><div class="gph"><span>${String(i + 1).padStart(2, '0')}</span></div><figcaption>${t}</figcaption></figure>`).join('') : '';
   const plans = [['الباقة الأساسية','٥٠٠','جنيه / شهر',['الخدمة الأساسية','متابعة على الواتساب','مواعيد مرنة'],false],
                  ['الباقة الكاملة','٩٠٠','جنيه / شهر',['كل الخدمات','أولوية في المواعيد','تقرير شهري','دعم مباشر'],true],
                  ['باقة العائلة','١٤٠٠','جنيه / شهر',['حتى ٣ أفراد','كل المزايا','متابعة أسبوعية'],false]]
@@ -185,6 +187,7 @@ export function renderSite(d) {
     bookingTitle: p.bookingTitle, bookingText: p.bookingText,
     phoneText: d.phoneText || d.phone || '', hoursLine: d.hours ? 'المواعيد: ' + esc(d.hours) + '<br>' : '',
     footerLine: footerLine || esc(city), year: new Date().getFullYear(),
+    demo: d.demo !== false,               /* demo wording until the page carries real client data */
     svcCards, svcList, svcRows, svcRowsBig, act, list, why, whyRows, whyChecks, steps, revs, revsStack, faq, stats, overlap, gallery, pricing,
     rev1: p.reviews[0], feat4, team, gal4, plans, slots,
     waNum: wa, svg, type: d.type, h1b: String(d.h1 || p.h1).replace(/^\{name\}\s*—\s*/, '')
@@ -207,7 +210,7 @@ window.__WA=${JSON.stringify(wa)};
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
-<style>${list.some(x => x.price) ? '.sprice{display:block;width:fit-content;margin-top:8px;padding:3px 12px;border:1px solid var(--a);border-radius:99px;font-weight:800;font-size:.92em;color:var(--a)}' : ''}.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+<style>${demo ? '' : '#gallery{display:none}'}${list.some(x => x.price) ? '.sprice{display:block;width:fit-content;margin-top:8px;padding:3px 12px;border:1px solid var(--a);border-radius:99px;font-weight:800;font-size:.92em;color:var(--a)}' : ''}.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
 .svc-dlg.on{display:flex}
 .svc-box{background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;max-width:460px;width:100%;padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 .svc-box .svc-eb{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--a,#0F6B5C);margin-bottom:8px}

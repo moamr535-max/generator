@@ -250,19 +250,25 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
           <small style="color:#7B8A75;font-size:.74rem">هتتشال منها عبارة «صفحة تجريبية للعرض» والأقسام اللي فيها محتوى تجريبي. سيبها فاضية لو دي صفحة عرض هتبعتها لحد.</small></span>
         </label>
         <div class="hint" id="realLocked" hidden>الصفحة دي العميل حفظ فيها بياناته، فمش هينفع ترجع صفحة عرض تاني.</div>
+        <div style="margin-top:14px">
+          <label for="clientEmails" style="display:block;font-size:.82rem;font-weight:700;margin-bottom:4px">إيميل العميل (اللي بيدخل بيه يعدّل)</label>
+          <input id="clientEmails" type="text" dir="ltr" placeholder="client@example.com, client2@example.com"
+                 style="width:100%;padding:10px 12px;border:1px solid #E3E7E1;border-radius:10px;font-family:inherit">
+          <div class="hint" style="margin-top:4px">اكتب إيميل العميل (أو أكتر من واحد بفاصلة). هو بس اللي يقدر يفتح صفحة التعديل بجوجل. لو غيّرته، القديم بيقف على طول.</div>
+        </div>
         <button class="btn btn-p btn-block" id="pub" style="margin-top:12px">انشر الصفحة</button>
         <div class="out" id="out"><div class="t">✓ اتنشرت</div><a id="live" target="_blank" rel="noopener"></a>
           <div class="acts"><button class="btn btn-o btn-sm" id="copy">انسخ الرابط</button><a class="btn btn-g btn-sm" id="waShare" target="_blank" rel="noopener">ابعتها واتساب</a><button class="btn btn-g btn-sm" id="dl">نزّل HTML</button></div>
         </div>
         <div class="out" id="outClient" style="display:none;margin-top:12px">
           <div class="t">لينك تعديل العميل</div>
-          <div class="hint">ده اللينك اللي تبعته لصاحب النشاط. بيفتح صفحة تعديل بسيطة من غير باسورد. هتشوفه مرة واحدة هنا، فانسخه أو ابعته دلوقتي.</div>
+          <div class="hint">ده لينك صفحة التعديل اللي تبعته لصاحب النشاط. اللينك نفسه مش سر: اللي يقدر يعدّل هو الإيميل اللي كتبته فوق وبس، بعد ما يسجّل دخول بجوجل.</div>
           <a id="clientLink" target="_blank" rel="noopener" style="direction:ltr;display:block;word-break:break-all;font-size:.8rem"></a>
           <div class="acts"><button class="btn btn-o btn-sm" id="copyClient">انسخ لينك التعديل</button><a class="btn btn-g btn-sm" id="waClient" target="_blank" rel="noopener">ابعته للعميل واتساب</a></div>
         </div>
         <div class="out" id="outClientHas" style="display:none;margin-top:12px">
-          <div class="t">لينك التعديل موجود بالفعل</div>
-          <div class="hint">الصفحة دي ليها لينك تعديل اتولد قبل كده ومش بيتعرض تاني. لو العميل ضيّعه، اعمل واحد جديد — القديم هيقف.</div>
+          <div class="t">الصفحة ليها لينك تعديل بالفعل</div>
+          <div class="hint">اللينك بيفتح صفحة التعديل، والدخول بإيميل العميل. لو محتاج تقفل اللينك القديم اللي فيه مفتاح، اعمل واحد جديد — القديم هيقف.</div>
           <div class="acts"><button class="btn btn-o btn-sm" id="rotateClient">اعمل لينك تعديل جديد</button></div>
         </div>
         <div class="err" id="err"></div>
@@ -348,6 +354,7 @@ function paint() {
   $('subSlug').textContent = S.slug ? '/' + S.slug : 'لسه بدون رابط';
   $('subTok').textContent = localStorage.getItem('gh_token') ? 'التوكن محفوظ ✓' : 'التوكن مش محفوظ';
   $('subPhoto').textContent = S.photo ? 'فيه صورة' : 'بدون صورة';
+  if ($('clientEmails')) $('clientEmails').value = (S.emails || []).join(', ');
   $('realPage').checked = !!S.real;
   $('realPage').disabled = !!realLocked;
   $('realRow').style.opacity = realLocked ? '.7' : '1';
@@ -611,6 +618,7 @@ async function openPage(slug) {
     $('pagesModal').setAttribute('aria-hidden', 'true');
     refresh();
     save();
+    await pullEmails(slug);
     $('out').classList.add('on');
     $('live').href = `${SITE}/${slug}/`;
     $('live').textContent = $('live').href;
@@ -672,6 +680,34 @@ function showClientLink(slug, link) {
   $('clientLink').href = link; $('clientLink').textContent = link;
   $('waClient').href = 'https://wa.me/?text=' + encodeURIComponent('لينك تعديل صفحتك:\n' + link);
 }
+const emailsVal = () => String(($('clientEmails') || {}).value || '').split(/[\s,;]+/).map(x => x.trim()).filter(Boolean);
+async function pushEmails(slug) {
+  if (!WORKER_BASE || !slug) return null;
+  try {
+    const r = await fetch(WORKER_BASE + '/api/access/emails', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tokVal() },
+      body: JSON.stringify({ page: slug, emails: emailsVal() })
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+async function pullEmails(slug) {
+  if (!WORKER_BASE || !slug) return;
+  try {
+    const r = await fetch(WORKER_BASE + '/api/access/info', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tokVal() },
+      body: JSON.stringify({ page: slug })
+    });
+    if (!r.ok) return;
+    const j = await r.json();
+    $('clientEmails').value = (j.emails || []).join(', ');
+    S.emails = j.emails || [];
+  } catch (e) {}
+}
+
 async function offerClientLink(slug, rotate) {
   if (!WORKER_BASE) return;
   try {
@@ -719,6 +755,7 @@ async function publish() {
     $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(name0() + '\n' + url);
     $('outClient').style.display = 'none';
     $('outClientHas').style.display = 'none';
+    await pushEmails(slug);
     offerClientLink(slug, false);
     slugLocked = true;            /* same URL on every later publish of this page */
     realLocked = realLocked || !!S.real;   /* the choice sticks, like the slug */
@@ -740,6 +777,13 @@ $('copyClient').onclick = async () => {
   catch (e) { $('copyClient').textContent = 'انسخ من اللينك فوق'; }
   setTimeout(() => { $('copyClient').textContent = 'انسخ لينك التعديل'; }, 1800);
 };
+$('clientEmails').addEventListener('change', async () => {
+  const slug = (S.slug || '').trim();
+  if (!slug || !slugLocked) return;
+  const r = await pushEmails(slug);
+  if (r && r.ok) toast('إيميل العميل اتحدّث — القديم مش هيفتح تاني.', 3600);
+  else toast('مش قدرنا نحدّث الإيميل. جرّب تاني.', 3600);
+});
 $('rotateClient').onclick = async () => {
   if (!confirm('لينك التعديل القديم هيقف ومش هيفتح للعميل. متأكد؟')) return;
   const slug = (S.slug || '').trim();

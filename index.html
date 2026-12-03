@@ -125,12 +125,36 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
  .row2{grid-template-columns:1fr}
  .top .chip{display:none}
 }
+
+.pm{position:fixed;inset:0;z-index:300;background:rgba(6,14,18,.55);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.pm.on{display:flex}
+.pm-box{background:#fff;border-radius:16px;width:min(680px,100%);max-height:min(84vh,760px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.55)}
+.pm-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 14px;border-bottom:1px solid #E7EEF0}
+.pm-hd b{display:block;font-size:1.02rem;color:#0C1A22}
+.pm-hd small{display:block;color:#6B7C86;font-size:.78rem;margin-top:3px}
+.pm-x{border:0;background:transparent;font-size:1.6rem;line-height:1;color:#8A9AA3;cursor:pointer}
+.pm-body{padding:12px 14px;overflow:auto}
+.pm-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid #E7EEF0;font-size:.76rem;color:#6B7C86}
+.prow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E7EEF0;border-radius:12px;margin-bottom:8px;background:#fff}
+.prow:hover{border-color:#BFE3DA;background:#F7FCFB}
+.prow .sw{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem}
+.prow .inf{flex:1;min-width:0}
+.prow .inf b{display:block;font-size:.9rem;color:#0C1A22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .inf small{display:block;color:#6B7C86;font-size:.72rem;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .th{font-size:.68rem;color:#4B5A68;background:#F1F6F5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.prow .go{flex:none}
+.prow .live{flex:none;font-size:.74rem;color:#0F6B5C;border-bottom:1px solid rgba(15,107,92,.3)}
+.pm-empty{text-align:center;color:#6B7C86;font-size:.86rem;padding:34px 10px}
+.toast{position:fixed;inset-inline:0;bottom:22px;z-index:400;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:.25s}
+.toast.on{opacity:1}
+.toast span{background:#0C1A22;color:#fff;font-size:.82rem;padding:11px 18px;border-radius:999px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 </style></head>
 <body>
 <div class="top"><div class="in">
   <div class="brand"><i>⚡</i><div>مولّد الصفحات<small>صفحة عميل جديدة في دقيقة</small></div></div>
   <span class="sp"></span>
   <span class="chip"><i class="dot"></i> <b id="saveState">مسودة محفوظة</b></span>
+  <button class="btn btn-g" id="pagesBtn">صفحاتي</button>
   <button class="btn btn-p" id="pubTop">انشر الصفحة</button>
 </div></div>
 
@@ -398,6 +422,124 @@ $('photo').addEventListener('change', e => {
 });
 $('rmPhoto').onclick = () => { S.photo = ''; $('photo').value = ''; refresh(); };
 
+
+/* ---------- pages: persist, list, reopen ---------- */
+const GH_OWNER = 'moamr535-max', GH_REPO = 'demos';
+function toast(msg, ms = 2800) {
+  const t = $('toast');
+  t.innerHTML = '<span></span>';
+  t.firstChild.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('on'), ms);
+}
+const tokVal = () => ($('token').value || localStorage.getItem('gh_token') || '').trim();
+async function ghRead(path) {
+  const headers = { Accept: 'application/vnd.github+json' };
+  const t = tokVal();
+  if (t) headers.Authorization = 'Bearer ' + t;
+  const r = await fetch('https://api.github.com' + path, { headers });
+  const body = r.status === 404 ? null : await r.json().catch(() => null);
+  if (!r.ok && r.status !== 404) throw new Error((body && body.message) || ('HTTP ' + r.status));
+  return { status: r.status, body };
+}
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, '')), c => c.charCodeAt(0)));
+const clean = s => String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+
+function pageRecord() {
+  const d = data();
+  const rec = { v: 1, saved: new Date().toISOString(), slug: S.slug, name: (S.name || '').trim(), theme: S.theme || 'split',
+    themeLabel: (THEMES[S.theme] || THEMES.split).label, data: d };
+  const ph = String(d.photo || '');
+  if (ph.startsWith('data:') && ph.length > 300000) { rec.data = Object.assign({}, d, { photo: '' }); rec.photoDropped = true; }
+  return rec;
+}
+async function savePageData(slug) {
+  const rec = pageRecord();
+  const path = `${slug}/data.json`;
+  const cur = await api(`/repos/${GH_OWNER}/${GH_REPO}/contents/${path}?ref=main`);
+  const payload = { message: 'data: ' + slug, content: b64(JSON.stringify(rec, null, 2)), branch: 'main' };
+  if (cur.status === 200 && cur.body && cur.body.sha) payload.sha = cur.body.sha;
+  await api(`/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, { method: 'PUT', body: JSON.stringify(payload) });
+  return rec;
+}
+async function readPage(slug) {
+  const r = await ghRead(`/repos/${GH_OWNER}/${GH_REPO}/contents/${slug}/data.json?ref=main`);
+  if (r.status === 200 && r.body && r.body.content) return JSON.parse(unb64(r.body.content));
+  const res = await fetch(`https://moamr535-max.github.io/demos/${slug}/data.json?t=` + Date.now());
+  if (!res.ok) throw new Error('مفيش بيانات محفوظة للصفحة دي');
+  return await res.json();
+}
+async function listPages() {
+  const r = await ghRead(`/repos/${GH_OWNER}/${GH_REPO}/git/trees/main?recursive=1`);
+  if (!r.body || !r.body.tree) return [];
+  const slugs = r.body.tree.filter(x => /^[^/]+\/data\.json$/.test(x.path)).map(x => x.path.split('/')[0]);
+  const out = [];
+  for (const s of slugs.slice(0, 60)) {
+    try { out.push({ slug: s, rec: await readPage(s) }); } catch (e) { out.push({ slug: s, rec: null }); }
+  }
+  out.sort((a, b) => String((b.rec && b.rec.saved) || '').localeCompare(String((a.rec && a.rec.saved) || '')));
+  return out;
+}
+function renderPages(rows) {
+  const box = $('pagesList');
+  if (!rows.length) { box.innerHTML = '<div class="pm-empty">مفيش صفحات محفوظة لسه. انشر أول صفحة وهتلاقيها هنا.</div>'; return; }
+  box.innerHTML = rows.map(({ slug, rec }) => {
+    const name = clean((rec && rec.name) || slug);
+    const th = THEMES[(rec && rec.theme) || 'split'] || THEMES.split;
+    const when = rec && rec.saved ? new Date(rec.saved).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) : '—';
+    return `<div class="prow">
+      <span class="sw" style="background:${th.a}">${name.trim().charAt(0) || '?'}</span>
+      <div class="inf"><b>${name}</b><small>demos/${clean(slug)}/</small></div>
+      <span class="th">${clean((rec && rec.themeLabel) || th.label)}</span>
+      <span class="th">${when}</span>
+      <a class="live" href="https://moamr535-max.github.io/demos/${clean(slug)}/" target="_blank" rel="noopener">زور</a>
+      <button class="btn btn-p btn-sm go" data-open-page="${clean(slug)}">افتح</button>
+    </div>`;
+  }).join('');
+}
+async function openPages() {
+  $('pagesModal').classList.add('on');
+  $('pagesModal').setAttribute('aria-hidden', 'false');
+  $('pagesList').innerHTML = '<div class="pm-empty">بجيب الصفحات…</div>';
+  $('pagesNote').textContent = '';
+  try {
+    const rows = await listPages();
+    renderPages(rows);
+    $('pagesNote').textContent = rows.length ? rows.length + ' صفحة' : '';
+  } catch (e) {
+    $('pagesList').innerHTML = '<div class="pm-empty">مش قادر أجيب القائمة: ' + clean(e.message) + '</div>';
+  }
+}
+async function openPage(slug) {
+  try {
+    const rec = await readPage(slug);
+    if (!rec || !rec.data) throw new Error('ملف الصفحة مش مظبوط');
+    Object.assign(S, defaultData(), rec.data);
+    S.slug = slug;
+    slugLocked = true;
+    $('pagesModal').classList.remove('on');
+    $('pagesModal').setAttribute('aria-hidden', 'true');
+    refresh();
+    save();
+    $('out').classList.add('on');
+    $('live').href = `https://moamr535-max.github.io/demos/${slug}/`;
+    $('live').textContent = $('live').href;
+    toast(rec.photoDropped ? 'الصفحة اتحملت — الصورة مش محفوظة في الملف، ارفعها تاني لو محتاجها.' : 'الصفحة اتحملت — عدّل وانشر عشان التعديل يظهر.', 4200);
+  } catch (e) {
+    toast('مش قادر أفتح الصفحة: ' + e.message, 4000);
+  }
+}
+$('pagesBtn').onclick = openPages;
+$('pagesClose').onclick = () => { $('pagesModal').classList.remove('on'); $('pagesModal').setAttribute('aria-hidden', 'true'); };
+$('pagesModal').addEventListener('click', e => { if (e.target === $('pagesModal')) $('pagesClose').onclick(); });
+$('pagesReload').onclick = openPages;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('pagesClose').onclick(); });
+$('pagesList').addEventListener('click', e => {
+  const b = e.target.closest('[data-open-page]');
+  if (b) openPage(b.getAttribute('data-open-page'));
+});
+
 /* ---------- token ---------- */
 $('saveToken').onclick = () => {
   const t = $('token').value.trim();
@@ -437,11 +579,14 @@ async function publish() {
     const payload = { message: 'page: ' + slug, content: b64(html), branch: 'main' };
     if (cur.status === 200) payload.sha = cur.body.sha;
     await api(path, { method: 'PUT', body: JSON.stringify(payload) });
+    const rec = await savePageData(slug);
     const url = `https://moamr535-max.github.io/demos/${slug}/`;
     $('live').href = url; $('live').textContent = url;
     $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(name0() + '\n' + url);
     $('out').classList.add('on');
     save();
+    if ($('pagesModal').classList.contains('on')) openPages();
+    if (rec && rec.photoDropped) toast('اتنشرت — بس الصورة كبيرة ومش محفوظة في ملف التعديل، هتحتاج ترفعها تاني لو فتحت الصفحة بعدين.', 5000);
   } catch (e) {
     $('err').textContent = 'مش اتنشرت: ' + e.message;
     $('err').classList.add('on');
@@ -477,4 +622,13 @@ $('wipe').onclick = () => {
 load(); paint(); build();
 window.addEventListener('beforeunload', save);
 </script>
+
+<div class="pm" id="pagesModal" aria-hidden="true">
+  <div class="pm-box" role="dialog" aria-modal="true">
+    <div class="pm-hd"><div><b>صفحاتك المنشورة</b><small>افتح أي صفحة، عدّلها، وانشرها تاني على نفس الرابط.</small></div><button class="pm-x" id="pagesClose" aria-label="إغلاق">×</button></div>
+    <div class="pm-body" id="pagesList"></div>
+    <div class="pm-ft"><span id="pagesNote"></span><button class="btn btn-o btn-sm" id="pagesReload">حدّث القائمة</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 </body></html>

@@ -116,7 +116,7 @@ $('pub').onclick = async () => {
   const slug = ($('slug').value || suggest(data().name)).toLowerCase().replace(/[^a-z0-9-]/g, '-');
   $('err').classList.remove('on'); $('ok').classList.remove('on'); $('pub').disabled = true; $('pub').textContent = 'بينشر…';
   try {
-    if (!($('token').value || '').trim()) throw new Error('محتاج تحفظ توكن جيت هاب الأول.');
+    if (!($('token').value || localStorage.getItem('gh_token') || '').trim()) throw new Error('محتاج تحفظ توكن جيت هاب الأول.');
     if (!data().name) throw new Error('اكتب اسم النشاط الأول.');
     const html = renderSite(data());
     const path = `/repos/moamr535-max/demos/contents/${slug}/index.html`;
@@ -131,5 +131,7 @@ $('pub').onclick = async () => {
   } catch (e) { $('err').textContent = 'مش اتنشرت: ' + e.message; $('err').classList.add('on'); }
   $('pub').disabled = false; $('pub').textContent = 'انشر الصفحة';
 };
+const savedTok = localStorage.getItem('gh_token') || '';
+if (savedTok) $('token').value = savedTok;
 build();
 </script></body></html>

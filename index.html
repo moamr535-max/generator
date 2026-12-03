@@ -283,9 +283,8 @@ function paint() {
   document.querySelectorAll('[data-rad]').forEach(b => b.dataset.on = b.dataset.rad === S.radius ? '1' : '0');
   document.querySelectorAll('[data-sec]').forEach(c => c.checked = !!S.sections[c.dataset.sec]);
   const _t = THEMES[S.theme] || THEMES.teal;
-  const _hero = { split:'صورة جانبية', center:'عنوان في النص' }[_t.hero] || 'صورة جانبية';
-  const _cards = { soft:'كروت ناعمة', line:'كروت بإطار', flat:'بدون كروت' }[_t.cards] || 'كروت ناعمة';
-  $('subTheme').textContent = _t.label + ' · ' + _hero + ' · ' + _cards + (S.color ? ' · لون مخصص' : '');
+  const _fam = { split:'كروت وأقسام', iron:'داكن · قوائم مرقّمة', editorial:'تحريري · جداول وأسعار', boutique:'بوتيك · صورة متداخلة' }[_t.family] || '';
+  $('subTheme').textContent = _t.label + ' · ' + _fam + (S.color ? ' · لون مخصص' : '');
   $('subName').textContent = S.name || 'لسه فاضي';
   $('subSlug').textContent = S.slug ? '/' + S.slug : 'لسه بدون رابط';
   $('subTok').textContent = localStorage.getItem('gh_token') ? 'التوكن محفوظ ✓' : 'التوكن مش محفوظ';

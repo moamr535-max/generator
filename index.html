@@ -145,6 +145,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 .prow .go{flex:none}
 .prow .live{flex:none;font-size:.74rem;color:#0F6B5C;border-bottom:1px solid rgba(15,107,92,.3)}
 .pm-empty{text-align:center;color:#6B7C86;font-size:.86rem;padding:34px 10px}
+.side.pane.loading{pointer-events:none;opacity:.55;transition:.15s}
 .toast{position:fixed;inset-inline:0;bottom:22px;z-index:400;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:.25s}
 .toast.on{opacity:1}
 .toast span{background:#0C1A22;color:#fff;font-size:.82rem;padding:11px 18px;border-radius:999px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
@@ -512,6 +513,8 @@ async function openPages() {
   }
 }
 async function openPage(slug) {
+  const side = document.querySelector('.side.pane[data-pane="edit"]');
+  if (side) side.classList.add('loading');
   try {
     const rec = await readPage(slug);
     if (!rec || !rec.data) throw new Error('ملف الصفحة مش مظبوط');
@@ -528,6 +531,8 @@ async function openPage(slug) {
     toast(rec.photoDropped ? 'الصفحة اتحملت — الصورة مش محفوظة في الملف، ارفعها تاني لو محتاجها.' : 'الصفحة اتحملت — عدّل وانشر عشان التعديل يظهر.', 4200);
   } catch (e) {
     toast('مش قادر أفتح الصفحة: ' + e.message, 4000);
+  } finally {
+    if (side) side.classList.remove('loading');
   }
 }
 $('pagesBtn').onclick = openPages;

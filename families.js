@@ -292,7 +292,7 @@ footer p,footer a{font-size:.84rem;line-height:2}
   <div class="hero-side"><b>${c.esc(c.city)}</b><p>${c.hoursLine}واتساب ${c.esc(c.phoneText)}</p>${c.photo}</div>
 </div></div>
 ${c.sec.services ? `<section id="services"><div class="wrap"><div class="head"><h2>${c.esc(c.servicesTitle)}</h2><div class="eb">الخدمات</div></div><table class="table">${c.svcRows}</table></div></section>` : ''}
-${c.sec.why ? `<section><div class="wrap"><div class="head"><h2>${c.esc(c.whyTitle)}</h2><div class="eb">ليه إحنا</div></div><div class="why">${c.why}</div></div></section>` : ''}
+${c.sec.why ? `<section><div class="wrap"><div class="head"><h2>${c.esc(c.whyTitle)}</h2><div class="eb">ليه إحنا</div></div><div class="why">${c.whyRows}</div></div></section>` : ''}
 ${c.sec.steps ? `<section><div class="wrap"><div class="head"><h2>${c.esc(c.stepsTitle)}</h2><div class="eb">الخطوات</div></div><div class="steps">${c.steps}</div></div></section>` : ''}
 <section><div class="wrap"><div class="head"><h2>من شغلنا</h2><div class="eb">معرض</div></div><div class="gallery">${c.gallery}</div></div></section>
 ${c.sec.reviews ? `<section><div class="wrap"><figure class="pull"><blockquote>«${c.esc(c.rev1[0])}»</blockquote><figcaption>${c.esc(c.rev1[1])} — ${c.esc(c.rev1[2])}</figcaption></figure></div></section>` : ''}
@@ -341,7 +341,7 @@ section{padding:64px 0}
 h2{font-size:clamp(1.4rem,2.7vw,2rem)}
 .row{display:grid;grid-template-columns:110px 1fr;gap:26px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
 .row:last-child{border-bottom:1px solid var(--line)}
-.row .big{font-size:2.6rem;font-weight:800;color:var(--soft);line-height:1}
+.row .big{font-size:2.6rem;font-weight:800;color:var(--a);opacity:.32;line-height:1}
 .row h3{font-size:1.1rem;margin-bottom:5px}
 .row p{font-size:.88rem;color:var(--mute);max-width:620px}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -380,7 +380,7 @@ footer p,footer a{font-size:.85rem;line-height:2}
   <div class="overlap">${c.overlap}</div>
 </div></div>
 ${c.sec.services ? `<section id="services"><div class="wrap"><div class="head"><div class="eb">الخدمات</div><h2>${c.esc(c.servicesTitle)}</h2></div><div>${c.svcRowsBig}</div></div></section>` : ''}
-${c.sec.why ? `<section><div class="wrap"><div class="head"><div class="eb">ليه إحنا</div><h2>${c.esc(c.whyTitle)}</h2></div><div class="checks">${c.why}</div></div></section>` : ''}
+${c.sec.why ? `<section><div class="wrap"><div class="head"><div class="eb">ليه إحنا</div><h2>${c.esc(c.whyTitle)}</h2></div><div class="checks">${c.whyChecks}</div></div></section>` : ''}
 ${c.sec.steps ? `<section><div class="wrap"><div class="head"><div class="eb">الخطوات</div><h2>${c.esc(c.stepsTitle)}</h2></div><div class="steps">${c.steps}</div></div></section>` : ''}
 ${c.sec.reviews ? `<section><div class="wrap"><div class="head"><div class="eb">آراء العملاء</div><h2>كلام من اللي جرّبوا</h2></div><div class="stack">${c.revsStack}</div></div></section>` : ''}
 ${c.sec.band ? `<section style="padding-top:0"><div class="wrap"><div class="band"><h2>${c.esc(c.bookingTitle)}</h2><p>${c.T(c.bookingText)}</p><a class="btn" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">كلمنا على واتساب</a></div></div></section>` : ''}

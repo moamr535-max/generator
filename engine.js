@@ -143,6 +143,8 @@ export function renderSite(d) {
   const svcRows = list.map((x, i) => `<tr><td>${esc(x.t)}</td><td>${esc(x.x)}</td><td>${String(i + 1).padStart(2, '0')}</td></tr>`).join('');
   const svcRowsBig = list.map((x, i) => `<div class="row"><div class="big">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></div></div>`).join('');
   const why = p.why.map(([t, x]) => `<div class="why"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
+  const whyRows = p.why.map(([t, x]) => `<div class="w"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('');
+  const whyChecks = p.why.map(([t, x]) => `<div class="chk"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
   const steps = p.steps.map(([t, x], i) => `<div class="step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('');
   const revs = p.reviews.map(([q, n, m]) => `<figure class="rev"><div class="q">★★★★★</div><blockquote>${esc(q)}</blockquote><figcaption><span class="av">${esc(n.charAt(0))}</span><div><b>${esc(n)}</b><small>${esc(m)}</small></div></figcaption></figure>`).join('');
   const revsStack = p.reviews.map(([q, n, m]) => `<figure class="rev"><blockquote>${esc(q)}</blockquote><figcaption class="who"><b>${esc(n)}</b>${esc(m)}</figcaption></figure>`).join('');
@@ -165,7 +167,7 @@ export function renderSite(d) {
     bookingTitle: p.bookingTitle, bookingText: p.bookingText,
     phoneText: d.phoneText || d.phone || '', hoursLine: d.hours ? 'المواعيد: ' + esc(d.hours) + '<br>' : '',
     footerLine: footerLine || esc(city), year: new Date().getFullYear(),
-    svcCards, svcList, svcRows, svcRowsBig, why, steps, revs, revsStack, faq, stats, overlap, gallery, pricing,
+    svcCards, svcList, svcRows, svcRowsBig, why, whyRows, whyChecks, steps, revs, revsStack, faq, stats, overlap, gallery, pricing,
     rev1: p.reviews[0]
   };
   return fam(c);

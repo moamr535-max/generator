@@ -80,6 +80,24 @@ export function defaultData(type = 'clinic') {
     services:null, sections:{ services:true, why:true, steps:true, reviews:true, band:true, faq:true } };
 }
 
+
+const ICONS = {
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ heart:'<path d="M20.8 8.6a5 5 0 0 0-8.8-2.4 5 5 0 0 0-8.8 2.4c0 4.3 5.6 8.4 8.8 10.4 3.2-2 8.8-6.1 8.8-10.4Z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/>',
+ shield:'<path d="M12 3l7 3v6c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6l7-3Z"/>',
+ star:'<path d="M12 4l2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.6 6.9 19.2 8 13.7 4 9.8l5.6-.7L12 4Z"/>',
+ tag:'<path d="M20 12l-8 8-8-8V4h8l8 8Z"/><circle cx="8" cy="8" r="1.4"/>',
+ truck:'<path d="M3 7h10v8H3zM13 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>',
+ book:'<path d="M4 5h7a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H4zM20 5h-3a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5H20z"/>',
+ wrench:'<path d="M15 4a4 4 0 0 0-3.4 6.1L4 17.7 6.3 20l7.6-7.6A4 4 0 1 0 15 4Z"/>',
+ cutlery:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M15 3c2 2 2 5 0 7v11"/>',
+ dumbbell:'<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>'
+};
+const ICON_SETS = { clinic:['plus','heart','clock'], gym:['dumbbell','star','clock'], service:['wrench','shield','chat'], education:['book','star','clock'], store:['tag','truck','star'] };
+const icon = (type, i) => { const set = ICON_SETS[type] || ICON_SETS.service; const k = set[i % set.length]; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[k] || ICONS.star) + '</svg>'; };
+
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fill = (t, d) => String(t).replace(/\{(\w+)\}/g, (_, k) => d[k] ?? '');
 
@@ -103,8 +121,8 @@ export function renderSite(d) {
     .filter(s => s && (s.t || s.x)).slice(0, 6);
   const photo = d.photo
     ? `<img src="${esc(d.photo)}" alt="${esc(name)}">`
-    : `<div class="ph"><span>${esc(name.trim().charAt(0))}</span><b>${esc(name)}</b><small>${esc(city)}</small></div>`;
-  const svc = services.map((s, i) => `<article class="card"><div class="ic">${['✦','◈','❖','◆','✧','◇'][i % 6]}</div><h3>${esc(s.t || '')}</h3><p>${esc(s.x || '')}</p></article>`).join('');
+    : `<div class="ph"><span>${esc(name.trim().charAt(0))}</span><b>${esc(name)}</b><small>${esc(city)}</small><em class="tag">صورة النشاط</em></div>`;
+  const svc = services.map((s, i) => `<article class="card"><div class="ic">${icon(d.type, i)}</div><h3>${esc(s.t || '')}</h3><p>${esc(s.x || '')}</p></article>`).join('');
   const why = p.why.map(([t, x]) => `<div class="why"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
   const steps = p.steps.map(([t, x], i) => `<div class="step"><span class="n">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('');
   const revs = p.reviews.map(([q, n, m]) => `<figure class="rev"><div class="q">★★★★★</div><blockquote>${esc(q)}</blockquote><figcaption><span class="av">${esc(n.charAt(0))}</span><div><b>${esc(n)}</b><small>${esc(m)}</small></div></figcaption></figure>`).join('');
@@ -148,9 +166,11 @@ h1{font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.01em}
 .cta{display:flex;gap:11px;flex-wrap:wrap}
 .hero .shot{position:relative}
 .hero .shot img{border-radius:var(--r);width:100%;aspect-ratio:4/3.9;object-fit:cover;box-shadow:0 26px 50px -34px rgba(10,20,30,.6)}
-.ph{aspect-ratio:4/3.6;border-radius:var(--r);background:linear-gradient(150deg,var(--a),var(--a2));color:${th.dark ? '#06231F' : '#fff'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 26px 50px -34px rgba(10,20,30,.6)}
-.ph span{font-size:4.4rem;font-weight:800;opacity:.92;line-height:1}
-.ph b{font-size:1.15rem}.ph small{opacity:.75;font-size:.85rem}
+.ph{position:relative;overflow:hidden;aspect-ratio:4/3.4;border-radius:var(--r);background:linear-gradient(155deg,var(--a),var(--a2));color:${th.dark ? '#06231F' : '#fff'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 26px 50px -34px rgba(10,20,30,.6)}
+.ph:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 18% 10%,rgba(255,255,255,.22),transparent 55%),radial-gradient(90% 80% at 85% 88%,rgba(0,0,0,.30),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 9px,transparent 9px 18px)}
+.ph span{position:relative;z-index:1;width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.9rem;font-weight:800;line-height:1;background:rgba(255,255,255,.10)}
+.ph b{position:relative;z-index:1;font-size:1.05rem}.ph small{position:relative;z-index:1;opacity:.8;font-size:.82rem}
+.ph .tag{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;font-style:normal;font-size:.64rem;font-weight:700;letter-spacing:.02em;background:rgba(0,0,0,.34);color:#fff;padding:3px 10px;border-radius:999px}
 section{padding:64px 0}
 section+section{padding-top:0}
 .head{text-align:center;max-width:620px;margin:0 auto 36px}
@@ -159,6 +179,7 @@ h2{font-size:clamp(1.45rem,2.7vw,2rem)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.25s}
 .card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -34px rgba(10,20,30,.55);border-color:var(--a)}
+.card .ic svg{width:21px;height:21px}
 .card .ic{width:44px;height:44px;border-radius:calc(var(--r) * .6);background:var(--soft);color:var(--a);display:grid;place-items:center;font-size:1.1rem;margin-bottom:14px}
 .card h3{font-size:1.03rem;margin-bottom:6px}
 .card p{font-size:.87rem;color:var(--mute);line-height:1.75}
@@ -201,7 +222,7 @@ footer a:hover{color:#fff}
 .hero-center .hero .sub{margin-inline:auto}
 .hero-center .hero .cta{justify-content:center}
 .hero-center .hero .shot{order:2;max-width:660px;margin-inline:auto;width:100%}
-.hero-center .ph{aspect-ratio:16/8.5}
+.hero-center .ph{aspect-ratio:16/7.5;max-height:320px}
 .hero-center .hero .shot img{aspect-ratio:16/8.5}
 .cards-flat .card{background:transparent;border-color:transparent;box-shadow:none;padding-inline:0}
 .cards-line .card{border-width:2px}

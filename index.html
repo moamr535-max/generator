@@ -93,7 +93,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 .out .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .err{display:none;margin-top:10px;border:1px solid #F3C9C9;background:#FDEDED;border-radius:11px;padding:11px;font-size:.8rem;color:#A32B2B}
 .err.on{display:block}
-.pv{position:sticky;top:78px}
+.pv{position:sticky;top:78px;display:flex;flex-direction:column;height:calc(100vh - 96px);min-height:560px}
 .pvbar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px 14px 0 0;padding:9px 12px;border-bottom:0}
 .pvbar .dots{display:flex;gap:5px}
 .pvbar .dots i{width:9px;height:9px;border-radius:50%;background:#E3EAEA}
@@ -103,6 +103,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 .seg button[data-on="1"]{background:#fff;color:var(--a);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .frame{background:#fff;border:1px solid var(--line);border-radius:0 0 14px 14px;overflow:hidden;height:calc(100vh - 150px);min-height:520px;display:flex;justify-content:center;background-image:linear-gradient(45deg,#EEF3F2 25%,transparent 25%,transparent 75%,#EEF3F2 75%),linear-gradient(45deg,#EEF3F2 25%,transparent 25%,transparent 75%,#EEF3F2 75%);background-size:18px 18px;background-position:0 0,9px 9px}
 .frame iframe{width:100%;height:100%;border:0;background:#fff;transition:width .2s}
+.frame{flex:1;min-height:420px}
 .frame.mob iframe{width:390px;max-width:100%;box-shadow:0 0 0 1px var(--line)}
 .tabs{display:none;gap:6px;margin-bottom:10px}
 .tabs button{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.85rem;color:var(--ink2)}
@@ -110,7 +111,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 .footnote{font-size:.72rem;color:var(--mute);text-align:center;margin-top:14px;line-height:1.8}
 @media(max-width:1080px){
  .shell{grid-template-columns:1fr}
- .pv{position:static}
+ .pv{position:static;height:auto}
  .tabs{display:flex}
  .pane{display:none}
  .pane.on{display:block}

@@ -46,13 +46,12 @@ PROFILES.store = { ...PROFILES.service, label:'متجر / منتجات', kicker:
   bookingTitle:'اطلب دلوقتي', bookingText:'ابعتلنا المنتج اللي عايزه على الواتساب، وهنأكدلك السعر والتوصيل.' };
 
 export const THEMES = {
-  teal:   { label:'أخضر طبي',    a:'#0F6B5C', a2:'#0A4A40', bg:'#FBFCFC', card:'#FFFFFF', soft:'#F1F6F5', line:'#E3ECEA', ink:'#16202B', ink2:'#4B5A68', mute:'#7C8A97', foot:'#12212B', footText:'#9DB0BD', font:'cairo', radius:'soft', hero:'split', cards:'soft', density:'normal' },
-  navy:   { label:'أزرق مؤسسي',  a:'#17406B', a2:'#0D2843', bg:'#FAFBFD', card:'#FFFFFF', soft:'#EFF3F9', line:'#E1E8F1', ink:'#141C26', ink2:'#47566A', mute:'#7A8798', foot:'#101B28', footText:'#9AAABC', font:'almarai', radius:'soft', hero:'split', cards:'line', density:'normal' },
-  plum:   { label:'بنفسجي أنيق', a:'#5B2A86', a2:'#3D1A5C', bg:'#FCFBFD', card:'#FFFFFF', soft:'#F5F1FA', line:'#EAE3F1', ink:'#1B1523', ink2:'#544A61', mute:'#8A8195', foot:'#1A1424', footText:'#A79DB3', font:'messiri', radius:'round', hero:'center', cards:'soft', density:'normal' },
-  ember:  { label:'دافي برتقالي', a:'#B4471F', a2:'#8A3415', bg:'#FDFBF8', card:'#FFFFFF', soft:'#FBF1EA', line:'#F0E2D7', ink:'#221A15', ink2:'#5D4C41', mute:'#94837A', foot:'#231812', footText:'#BFA79A', font:'tajawal', radius:'round', hero:'split', cards:'soft', density:'normal' },
-  forest: { label:'أخضر طبيعي',  a:'#1F6B3A', a2:'#144D29', bg:'#FBFDFB', card:'#FFFFFF', soft:'#EFF7F1', line:'#DFEDE3', ink:'#16211A', ink2:'#48594E', mute:'#7E8F84', foot:'#0F1A13', footText:'#9BB0A1', font:'cairo', radius:'soft', hero:'center', cards:'line', density:'normal' },
-  rose:   { label:'وردي هادي',   a:'#9D174D', a2:'#7A113C', bg:'#FDFBFC', card:'#FFFFFF', soft:'#FBF0F4', line:'#F0DFE6', ink:'#211520', ink2:'#5C4952', mute:'#95808A', foot:'#20121A', footText:'#BEA3AE', font:'messiri', radius:'round', hero:'split', cards:'soft', density:'normal' },
-  night:  { label:'ليلي داكن',   a:'#5EEAD4', a2:'#2DD4BF', bg:'#0B1218', card:'#121C24', soft:'#16232D', line:'#1F2E3A', ink:'#EAF2F7', ink2:'#B9C8D3', mute:'#8FA3B1', foot:'#070D12', footText:'#8FA3B1', dark:true, font:'plex', radius:'round', hero:'split', cards:'line', density:'compact' },
+  iron:   { label:'حديدي داكن', a:'#FF6B2C', a2:'#E4551A', gold:'#FFB48F', bg:'#101010', card:'#191919', soft:'#202020', line:'#2C2C2C', ink:'#F6F6F6', ink2:'#C9C9C9', mute:'#8C8C8C', foot:'#0A0A0A', footText:'#9A9A9A', dark:true, font:'cairo', radius:'sharp', hero:'center', cards:'line', density:'normal', type:'display' },
+  dental: { label:'عيادة (كحلي/ذهبي)', a:'#173B55', a2:'#0F2A3D', gold:'#D9C6A5', bg:'#F3F8FA', card:'#FFFFFF', soft:'#E9F0F1', line:'#DCE7EA', ink:'#12232E', ink2:'#4C606B', mute:'#7B8991', foot:'#0E2532', footText:'#A8BCC4', font:'cairo', radius:'soft', hero:'split', cards:'soft', density:'normal', type:'editorial' },
+  airy:   { label:'فاتح وهادي', a:'#3A7D74', a2:'#2A5F58', gold:'#B9A67C', bg:'#FCFDFD', card:'#FFFFFF', soft:'#F4F9F8', line:'#E7EFEE', ink:'#1B2A2E', ink2:'#4E6166', mute:'#83979B', foot:'#14312F', footText:'#A6BDBB', font:'cairo', radius:'round', hero:'center', cards:'flat', density:'normal', type:'quiet' },
+  earth:  { label:'دافي ترابي', a:'#8C5A2B', a2:'#6B431E', gold:'#C49A5E', bg:'#FBF7F1', card:'#FFFDF9', soft:'#F6EFE4', line:'#EBE0CF', ink:'#241B12', ink2:'#5C4C3B', mute:'#95836F', foot:'#241A11', footText:'#C2AE97', font:'cairo', radius:'soft', hero:'split', cards:'soft', density:'normal', type:'editorial' },
+  mono:   { label:'بسيط جداً', a:'#111111', a2:'#000000', gold:'#8A8A8A', bg:'#FFFFFF', card:'#FFFFFF', soft:'#F5F5F5', line:'#E4E4E4', ink:'#0A0A0A', ink2:'#444444', mute:'#8A8A8A', foot:'#0A0A0A', footText:'#A3A3A3', font:'cairo', radius:'sharp', hero:'center', cards:'flat', density:'compact', type:'quiet' },
+  teal:   { label:'أخضر طبي', a:'#0F6B5C', a2:'#0A4A40', gold:'#E0A32E', bg:'#FBFCFC', card:'#FFFFFF', soft:'#F1F6F5', line:'#E3ECEA', ink:'#16202B', ink2:'#4B5A68', mute:'#7C8A97', foot:'#12212B', footText:'#9DB0BD', font:'cairo', radius:'soft', hero:'split', cards:'soft', density:'normal', type:'editorial' }
 };
 
 export const FONTS = {
@@ -119,7 +118,7 @@ export function renderSite(d) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${font.css}&display=swap" rel="stylesheet">
 <style>
-:root{--a:${esc(accent)};--a2:${esc(th.a2)};--bg:${esc(th.bg)};--card:${esc(th.card)};--soft:${esc(th.soft)};--line:${esc(th.line)};--ink:${esc(th.ink)};--ink2:${esc(th.ink2)};--mute:${esc(th.mute)};--foot:${esc(th.foot)};--footText:${esc(th.footText)};--r:${r}px}
+:root{--a:${esc(accent)};--a2:${esc(th.a2)};--bg:${esc(th.bg)};--card:${esc(th.card)};--soft:${esc(th.soft)};--line:${esc(th.line)};--ink:${esc(th.ink)};--ink2:${esc(th.ink2)};--mute:${esc(th.mute)};--foot:${esc(th.foot)};--footText:${esc(th.footText)};--gold:${esc(th.gold || accent)};--r:${r}px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'${font.family}',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
@@ -206,6 +205,15 @@ footer a:hover{color:#fff}
 .cards-line .why{border-width:2px}
 .dens-compact section{padding:46px 0}
 .dens-compact .card,.dens-compact .why,.dens-compact .step,.dens-compact .rev{padding:20px}
+.type-display h1{font-size:clamp(2.35rem,5.4vw,3.9rem);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.type-display h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900}
+.type-display .kick{border-radius:9px;font-weight:800}
+.type-display .head .eb{color:var(--gold)}
+.type-editorial .head .eb,.type-editorial .kick{color:var(--gold)}
+.type-quiet h1{font-weight:700;letter-spacing:0;font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.type-quiet h2{font-weight:700;font-size:clamp(1.3rem,2.3vw,1.7rem)}
+.type-quiet .head .eb{letter-spacing:.14em;font-size:.7rem;color:var(--mute)}
+.type-quiet .card,.type-quiet .why,.type-quiet .step,.type-quiet .rev{box-shadow:none}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:1fr;gap:28px}
  .grid3,.whys{grid-template-columns:1fr}
@@ -223,7 +231,7 @@ footer a:hover{color:#fff}
  .sticky .btn{flex:1}
  body{padding-bottom:72px}
 }
-</style></head><body class="hero-${th.hero || 'split'} cards-${th.cards || 'soft'} dens-${th.density || 'normal'}">
+</style></head><body class="hero-${th.hero || 'split'} cards-${th.cards || 'soft'} dens-${th.density || 'normal'} type-${th.type || 'editorial'}">
 <div class="top">${d.badge ? esc(d.badge) : `${T(p.kicker)} — ${esc(name)}`}</div>
 <header><div class="wrap nav">
   <a href="#top" class="logo"><i>${esc(name.trim().charAt(0))}</i><span>${esc(name)}<small>${esc(city)}</small></span></a>

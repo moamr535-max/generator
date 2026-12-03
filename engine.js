@@ -99,6 +99,7 @@ export function renderSite(d) {
   const cta = d.cta || p.cta;
   const sec = Object.assign({ services:true, why:true, steps:true, reviews:true, band:true, faq:true }, d.sections || {});
   const services = (Array.isArray(d.services) && d.services.length ? d.services : p.services)
+    .map(s => Array.isArray(s) ? { t: s[0], x: s[1] } : s)
     .filter(s => s && (s.t || s.x)).slice(0, 6);
   const photo = d.photo
     ? `<img src="${esc(d.photo)}" alt="${esc(name)}">`

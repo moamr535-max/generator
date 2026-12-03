@@ -281,7 +281,10 @@ function paint() {
   document.querySelectorAll('[data-font]').forEach(b => b.dataset.on = b.dataset.font === S.font ? '1' : '0');
   document.querySelectorAll('[data-rad]').forEach(b => b.dataset.on = b.dataset.rad === S.radius ? '1' : '0');
   document.querySelectorAll('[data-sec]').forEach(c => c.checked = !!S.sections[c.dataset.sec]);
-  $('subTheme').textContent = (THEMES[S.theme] || THEMES.teal).label + (S.color ? ' + لون مخصص' : '');
+  const _t = THEMES[S.theme] || THEMES.teal;
+  const _hero = { split:'صورة جانبية', center:'عنوان في النص' }[_t.hero] || 'صورة جانبية';
+  const _cards = { soft:'كروت ناعمة', line:'كروت بإطار', flat:'بدون كروت' }[_t.cards] || 'كروت ناعمة';
+  $('subTheme').textContent = _t.label + ' · ' + _hero + ' · ' + _cards + (S.color ? ' · لون مخصص' : '');
   $('subName').textContent = S.name || 'لسه فاضي';
   $('subSlug').textContent = S.slug ? '/' + S.slug : 'لسه بدون رابط';
   $('subTok').textContent = localStorage.getItem('gh_token') ? 'التوكن محفوظ ✓' : 'التوكن مش محفوظ';
@@ -336,7 +339,7 @@ $('phone').addEventListener('input', e => {
   refresh();
 });
 $('slug').addEventListener('input', e => { slugLocked = true; S.slug = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'); build(); debounce(save); });
-document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { S.theme = b.dataset.th; S.color = ''; refresh(); });
+document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { S.theme = b.dataset.th; S.color = ''; const t = THEMES[b.dataset.th]; S.font = t.font; S.radius = t.radius; refresh(); });
 document.querySelectorAll('[data-font]').forEach(b => b.onclick = () => { S.font = b.dataset.font; refresh(); });
 document.querySelectorAll('[data-rad]').forEach(b => b.onclick = () => { S.radius = b.dataset.rad; refresh(); });
 document.querySelectorAll('[data-sec]').forEach(c => c.onchange = () => { S.sections[c.dataset.sec] = c.checked; refresh(); });

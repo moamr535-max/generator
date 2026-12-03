@@ -46,13 +46,13 @@ PROFILES.store = { ...PROFILES.service, label:'متجر / منتجات', kicker:
   bookingTitle:'اطلب دلوقتي', bookingText:'ابعتلنا المنتج اللي عايزه على الواتساب، وهنأكدلك السعر والتوصيل.' };
 
 export const THEMES = {
-  teal:   { label:'أخضر طبي',    a:'#0F6B5C', a2:'#0A4A40', bg:'#FBFCFC', card:'#FFFFFF', soft:'#F1F6F5', line:'#E3ECEA', ink:'#16202B', ink2:'#4B5A68', mute:'#7C8A97', foot:'#12212B', footText:'#9DB0BD' },
-  navy:   { label:'أزرق مؤسسي',  a:'#17406B', a2:'#0D2843', bg:'#FAFBFD', card:'#FFFFFF', soft:'#EFF3F9', line:'#E1E8F1', ink:'#141C26', ink2:'#47566A', mute:'#7A8798', foot:'#101B28', footText:'#9AAABC' },
-  plum:   { label:'بنفسجي أنيق', a:'#5B2A86', a2:'#3D1A5C', bg:'#FCFBFD', card:'#FFFFFF', soft:'#F5F1FA', line:'#EAE3F1', ink:'#1B1523', ink2:'#544A61', mute:'#8A8195', foot:'#1A1424', footText:'#A79DB3' },
-  ember:  { label:'دافي برتقالي', a:'#B4471F', a2:'#8A3415', bg:'#FDFBF8', card:'#FFFFFF', soft:'#FBF1EA', line:'#F0E2D7', ink:'#221A15', ink2:'#5D4C41', mute:'#94837A', foot:'#231812', footText:'#BFA79A' },
-  forest: { label:'أخضر طبيعي',  a:'#1F6B3A', a2:'#144D29', bg:'#FBFDFB', card:'#FFFFFF', soft:'#EFF7F1', line:'#DFEDE3', ink:'#16211A', ink2:'#48594E', mute:'#7E8F84', foot:'#0F1A13', footText:'#9BB0A1' },
-  rose:   { label:'وردي هادي',   a:'#9D174D', a2:'#7A113C', bg:'#FDFBFC', card:'#FFFFFF', soft:'#FBF0F4', line:'#F0DFE6', ink:'#211520', ink2:'#5C4952', mute:'#95808A', foot:'#20121A', footText:'#BEA3AE' },
-  night:  { label:'ليلي داكن',   a:'#5EEAD4', a2:'#2DD4BF', bg:'#0B1218', card:'#121C24', soft:'#16232D', line:'#1F2E3A', ink:'#EAF2F7', ink2:'#B9C8D3', mute:'#8FA3B1', foot:'#070D12', footText:'#8FA3B1', dark:true }
+  teal:   { label:'أخضر طبي',    a:'#0F6B5C', a2:'#0A4A40', bg:'#FBFCFC', card:'#FFFFFF', soft:'#F1F6F5', line:'#E3ECEA', ink:'#16202B', ink2:'#4B5A68', mute:'#7C8A97', foot:'#12212B', footText:'#9DB0BD', font:'cairo', radius:'soft', hero:'split', cards:'soft', density:'normal' },
+  navy:   { label:'أزرق مؤسسي',  a:'#17406B', a2:'#0D2843', bg:'#FAFBFD', card:'#FFFFFF', soft:'#EFF3F9', line:'#E1E8F1', ink:'#141C26', ink2:'#47566A', mute:'#7A8798', foot:'#101B28', footText:'#9AAABC', font:'almarai', radius:'soft', hero:'split', cards:'line', density:'normal' },
+  plum:   { label:'بنفسجي أنيق', a:'#5B2A86', a2:'#3D1A5C', bg:'#FCFBFD', card:'#FFFFFF', soft:'#F5F1FA', line:'#EAE3F1', ink:'#1B1523', ink2:'#544A61', mute:'#8A8195', foot:'#1A1424', footText:'#A79DB3', font:'messiri', radius:'round', hero:'center', cards:'soft', density:'normal' },
+  ember:  { label:'دافي برتقالي', a:'#B4471F', a2:'#8A3415', bg:'#FDFBF8', card:'#FFFFFF', soft:'#FBF1EA', line:'#F0E2D7', ink:'#221A15', ink2:'#5D4C41', mute:'#94837A', foot:'#231812', footText:'#BFA79A', font:'tajawal', radius:'round', hero:'split', cards:'soft', density:'normal' },
+  forest: { label:'أخضر طبيعي',  a:'#1F6B3A', a2:'#144D29', bg:'#FBFDFB', card:'#FFFFFF', soft:'#EFF7F1', line:'#DFEDE3', ink:'#16211A', ink2:'#48594E', mute:'#7E8F84', foot:'#0F1A13', footText:'#9BB0A1', font:'cairo', radius:'soft', hero:'center', cards:'line', density:'normal' },
+  rose:   { label:'وردي هادي',   a:'#9D174D', a2:'#7A113C', bg:'#FDFBFC', card:'#FFFFFF', soft:'#FBF0F4', line:'#F0DFE6', ink:'#211520', ink2:'#5C4952', mute:'#95808A', foot:'#20121A', footText:'#BEA3AE', font:'messiri', radius:'round', hero:'split', cards:'soft', density:'normal' },
+  night:  { label:'ليلي داكن',   a:'#5EEAD4', a2:'#2DD4BF', bg:'#0B1218', card:'#121C24', soft:'#16232D', line:'#1F2E3A', ink:'#EAF2F7', ink2:'#B9C8D3', mute:'#8FA3B1', foot:'#070D12', footText:'#8FA3B1', dark:true, font:'plex', radius:'round', hero:'split', cards:'line', density:'compact' },
 };
 
 export const FONTS = {
@@ -90,8 +90,8 @@ export function renderSite(d) {
   const city = (d.city || '').trim() || 'مدينتك';
   const th = THEMES[d.theme] || THEMES.teal;
   const accent = d.color || th.a;
-  const font = FONTS[d.font] || FONTS.cairo;
-  const r = R[d.radius] || R.soft;
+  const font = FONTS[d.font] || FONTS[th.font] || FONTS.cairo;
+  const r = R[d.radius] || R[th.radius] || R.soft;
   const wa = String(d.phone || '').replace(/\D/g, '');
   const waLink = (msg) => `https://wa.me/${wa}?text=${encodeURIComponent(msg || '')}`;
   const T = s => esc(fill(s, { name, city }));
@@ -197,6 +197,15 @@ footer p,footer a{font-size:.86rem;line-height:2}
 footer a:hover{color:#fff}
 .copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;color:var(--footText);opacity:.85}
 .sticky{display:none}
+.hero-center .hero .wrap{grid-template-columns:1fr;text-align:center;gap:34px}
+.hero-center .hero .sub{margin-inline:auto}
+.hero-center .hero .cta{justify-content:center}
+.hero-center .hero .shot{order:-1;max-width:520px;margin-inline:auto;width:100%}
+.cards-flat .card{background:transparent;border-color:transparent;box-shadow:none;padding-inline:0}
+.cards-line .card{border-width:2px}
+.cards-line .why{border-width:2px}
+.dens-compact section{padding:46px 0}
+.dens-compact .card,.dens-compact .why,.dens-compact .step,.dens-compact .rev{padding:20px}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:1fr;gap:28px}
  .grid3,.whys{grid-template-columns:1fr}
@@ -214,7 +223,7 @@ footer a:hover{color:#fff}
  .sticky .btn{flex:1}
  body{padding-bottom:72px}
 }
-</style></head><body>
+</style></head><body class="hero-${th.hero || 'split'} cards-${th.cards || 'soft'} dens-${th.density || 'normal'}">
 <div class="top">${d.badge ? esc(d.badge) : `${T(p.kicker)} — ${esc(name)}`}</div>
 <header><div class="wrap nav">
   <a href="#top" class="logo"><i>${esc(name.trim().charAt(0))}</i><span>${esc(name)}<small>${esc(city)}</small></span></a>

@@ -199,7 +199,9 @@ footer a:hover{color:#fff}
 .hero-center .hero .wrap{grid-template-columns:1fr;text-align:center;gap:34px}
 .hero-center .hero .sub{margin-inline:auto}
 .hero-center .hero .cta{justify-content:center}
-.hero-center .hero .shot{order:-1;max-width:520px;margin-inline:auto;width:100%}
+.hero-center .hero .shot{order:2;max-width:660px;margin-inline:auto;width:100%}
+.hero-center .ph{aspect-ratio:16/8.5}
+.hero-center .hero .shot img{aspect-ratio:16/8.5}
 .cards-flat .card{background:transparent;border-color:transparent;box-shadow:none;padding-inline:0}
 .cards-line .card{border-width:2px}
 .cards-line .why{border-width:2px}

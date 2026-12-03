@@ -156,27 +156,32 @@ export function renderSite(d) {
   const revs = p.reviews.map(([q, n, m]) => `<figure class="rev"><div class="q">★★★★★</div><blockquote>${esc(q)}</blockquote><figcaption><span class="av">${esc(n.charAt(0))}</span><div><b>${esc(n)}</b><small>${esc(m)}</small></div></figcaption></figure>`).join('');
   const revsStack = p.reviews.map(([q, n, m]) => `<figure class="rev"><blockquote>${esc(q)}</blockquote><figcaption class="who"><b>${esc(n)}</b>${esc(m)}</figcaption></figure>`).join('');
   const faq = p.faq.map(([q, a]) => `<details><summary>${T(q)}</summary><p>${T(a)}</p></details>`).join('');
-  const stats = [['٤٧','عميل هذا الشهر'],['٩٢٪','رجعوا تاني'],['٦','سنين خبرة'],['٢٤س','رد على الواتساب']]
-    .map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
-  const overlap = [['٦','سنين خبرة'],['١٢٤٠','عميل'],['٤.٩','تقييم']]
-    .map(([b, s]) => `<div class="ov"><b>${b}</b><small>${s}</small></div>`).join('');
   const demo = d.demo !== false;
   if (!demo) sec.reviews = false;   /* the seeded reviews are demo content */
+  /* every number and price below is invented demo content. A real client page
+     must never carry claims about the business (customer counts, years, ratings,
+     membership prices) that nobody verified, so they render only while the page
+     is still a demo — the same switch that drops the reviews, gallery, team and
+     rating badge. */
+  const stats = demo ? [['٤٧','عميل هذا الشهر'],['٩٢٪','رجعوا تاني'],['٦','سنين خبرة'],['٢٤س','رد على الواتساب']]
+    .map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('') : '';
+  const overlap = demo ? [['٦','سنين خبرة'],['١٢٤٠','عميل'],['٤.٩','تقييم']]
+    .map(([b, s]) => `<div class="ov"><b>${b}</b><small>${s}</small></div>`).join('') : '';
   const gallery = demo ? ['صورة ١','صورة ٢','صورة ٣'].map(t => `<div>${t}</div>`).join('') : '';
-  const pricing = [['الأساسي','٥٠٠','جنيه / شهر',['الخدمة الأساسية','متابعة على الواتساب']],
+  const pricing = demo ? [['الأساسي','٥٠٠','جنيه / شهر',['الخدمة الأساسية','متابعة على الواتساب']],
                    ['المتوسط','٩٠٠','جنيه / شهر',['كل الخدمات','أولوية في المواعيد','تقرير شهري']],
                    ['الكامل','١٤٠٠','جنيه / شهر',['كل حاجة','متابعة أسبوعية','دعم مباشر']]]
-    .map(([n, pr, per, items]) => `<div class="plan"><div class="pn">${n}</div><div class="pr">${pr} <small>${per}</small></div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('');
+    .map(([n, pr, per, items]) => `<div class="plan"><div class="pn">${n}</div><div class="pr">${pr} <small>${per}</small></div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('') : '';
   const feat4 = [...p.why, ['رد سريع على الواتساب','بنرد على استفسارك في نفس يوم التواصل.']].slice(0, 4)
     .map(([t, x], i) => `<div class="f4"><div class="f4ic">${svg(d.type, i)}</div><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('');
   const team = demo ? [['أحمد سامي','المؤسس والمسؤول'],['منة الله حسن','استشاري أول'],['كريم فؤاد','مسؤول المتابعة']]
     .map(([n, ro], i) => `<article class="tcard"><div class="tph"><span>${esc(n.charAt(0))}</span>${demo ? '<em>صورة توضيحية</em>' : ''}</div><div class="tb"><b>${esc(n)}</b><small>${esc(ro)}</small><a href="${waLink('السلام عليكم، عايز أتكلم مع ' + n)}">كلم الفريق</a></div></article>`).join('') : '';
   const gal4 = demo ? ['داخل المكان','التجهيزات','فريق العمل','تفاصيل من الشغل']
     .map((t, i) => `<figure class="gtile"><div class="gph"><span>${String(i + 1).padStart(2, '0')}</span></div><figcaption>${t}</figcaption></figure>`).join('') : '';
-  const plans = [['الباقة الأساسية','٥٠٠','جنيه / شهر',['الخدمة الأساسية','متابعة على الواتساب','مواعيد مرنة'],false],
+  const plans = demo ? [['الباقة الأساسية','٥٠٠','جنيه / شهر',['الخدمة الأساسية','متابعة على الواتساب','مواعيد مرنة'],false],
                  ['الباقة الكاملة','٩٠٠','جنيه / شهر',['كل الخدمات','أولوية في المواعيد','تقرير شهري','دعم مباشر'],true],
                  ['باقة العائلة','١٤٠٠','جنيه / شهر',['حتى ٣ أفراد','كل المزايا','متابعة أسبوعية'],false]]
-    .map(([n, pr, per, items, hot]) => `<article class="pcard${hot ? ' hot' : ''}">${hot ? '<span class="ptag">الأكثر طلباً</span>' : ''}<b class="pname">${n}</b><div class="pnum">${pr}<small>${per}</small></div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul><a class="btn ${hot ? 'btn-p' : 'btn-o'}" href="${waLink('السلام عليكم، عايز أشترك في ' + n)}">اشترك الآن</a></article>`).join('');
+    .map(([n, pr, per, items, hot]) => `<article class="pcard${hot ? ' hot' : ''}">${hot ? '<span class="ptag">الأكثر طلباً</span>' : ''}<b class="pname">${n}</b><div class="pnum">${pr}<small>${per}</small></div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul><a class="btn ${hot ? 'btn-p' : 'btn-o'}" href="${waLink('السلام عليكم، عايز أشترك في ' + n)}">اشترك الآن</a></article>`).join('') : '';
   const slots = ['١١:٠٠ ص','١٢:٣٠ م','٢:٠٠ م','٤:٣٠ م','٦:٠٠ م','٨:٠٠ م']
     .map((t, i) => `<label class="slot"><input type="radio" name="slot"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('');
   const footerLine = [city, d.address].filter(Boolean).map(esc).join(' — ');

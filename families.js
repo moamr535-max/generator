@@ -200,7 +200,7 @@ footer p,footer a{font-size:.84rem;line-height:2}
   <div class="cta"><a class="btn btn-p" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">${c.esc(c.cta)}</a>${c.sec.services ? `<a class="btn btn-o" href="#services">${c.esc(c.cta2)}</a>` : ''}</div></div>
   <div class="shot">${c.photo}</div>
 </div></div>
-<div class="stats"><div class="wrap">${c.stats}</div></div>
+${c.stats ? `<div class="stats"><div class="wrap">${c.stats}</div></div>` : ''}
 ${c.sec.services ? `<section id="services"><div class="wrap"><div class="head"><div class="eb">SERVICES</div><h2>${c.esc(c.servicesTitle)}</h2></div><div class="list">${c.svcList}</div></div></section>` : ''}
 ${c.sec.why ? `<section><div class="wrap"><div class="head"><div class="eb">WHY US</div><h2>${c.esc(c.whyTitle)}</h2></div><div class="why-grid">${c.why}</div></div></section>` : ''}
 ${c.sec.steps ? `<section><div class="wrap"><div class="head"><div class="eb">PROCESS</div><h2>${c.esc(c.stepsTitle)}</h2></div><div class="steps">${c.steps}</div></div></section>` : ''}
@@ -296,7 +296,7 @@ ${c.sec.why ? `<section><div class="wrap"><div class="head"><h2>${c.esc(c.whyTit
 ${c.sec.steps ? `<section><div class="wrap"><div class="head"><h2>${c.esc(c.stepsTitle)}</h2><div class="eb">الخطوات</div></div><div class="steps">${c.steps}</div></div></section>` : ''}
 ${c.demo ? `<section><div class="wrap"><div class="head"><h2>من شغلنا</h2><div class="eb">معرض</div></div><div class="gallery">${c.gallery}</div></div></section>` : ''}
 ${c.sec.reviews ? `<section><div class="wrap"><figure class="pull"><blockquote>«${c.esc(c.rev1[0])}»</blockquote><figcaption>${c.esc(c.rev1[1])} — ${c.esc(c.rev1[2])}</figcaption></figure></div></section>` : ''}
-<section><div class="wrap"><div class="head"><h2>الأسعار</h2><div class="eb">باقات</div></div><div class="pricing">${c.pricing}</div></div></section>
+${c.pricing ? `<section><div class="wrap"><div class="head"><h2>الأسعار</h2><div class="eb">باقات</div></div><div class="pricing">${c.pricing}</div></div></section>` : ''}
 ${c.sec.band ? `<div class="band"><div class="wrap"><h2>${c.esc(c.bookingTitle)}</h2><a class="btn btn-p" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">${c.esc(c.cta)}</a></div></div>` : ''}
 ${c.sec.faq ? `<section><div class="wrap"><div class="head"><h2>أسئلة بتتكرر</h2><div class="eb">أسئلة</div></div><div class="faq">${c.faq}</div></div></section>` : ''}
 <footer><div class="wrap"><div><b>${c.esc(c.name)}</b><p>${c.footerLine}<br>${c.hoursLine}واتساب: ${c.esc(c.phoneText)}</p></div><div><b>تواصل</b><p><a href="${c.waLink('السلام عليكم')}">واتساب</a></p></div><div class="copy">© ${c.year} ${c.esc(c.name)} ${c.demo ? '— صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.' : ''}</div></div></footer>
@@ -377,7 +377,7 @@ footer p,footer a{font-size:.85rem;line-height:2}
   <div class="hero-copy"><span class="kick">${c.T(c.kicker)}</span><h1>${c.T(c.h1)}</h1><p class="sub">${c.T(c.sub)}</p>
   <div class="cta"><a class="btn btn-p" href="${c.waLink('السلام عليكم، عايز أحجز في ' + c.name)}">${c.esc(c.cta)}</a>${c.sec.services ? `<a class="btn btn-o" href="#services">${c.esc(c.cta2)}</a>` : ''}</div></div>
   <div class="hero-media">${c.photoWide}</div>
-  <div class="overlap">${c.overlap}</div>
+${c.overlap ? `  <div class="overlap">${c.overlap}</div>` : ''}
 </div></div>
 ${c.sec.services ? `<section id="services"><div class="wrap"><div class="head"><div class="eb">الخدمات</div><h2>${c.esc(c.servicesTitle)}</h2></div><div>${c.svcRowsBig}</div></div></section>` : ''}
 ${c.sec.why ? `<section><div class="wrap"><div class="head"><div class="eb">ليه إحنا</div><h2>${c.esc(c.whyTitle)}</h2></div><div class="checks">${c.whyChecks}</div></div></section>` : ''}
@@ -547,7 +547,7 @@ footer .copy{text-align:center;font-size:.74rem;padding-top:20px;opacity:.7}
     <div class="hero-media">${c.photoWide}<span class="hbadge">أول حصة على حسابنا</span></div>
   </div>
 </div>
-<div class="strip"><div class="wrap in">${c.stats}</div></div>
+${c.stats ? `<div class="strip"><div class="wrap in">${c.stats}</div></div>` : ''}
 </section>
 <section id="about"><div class="wrap">
   <div class="about">
@@ -559,11 +559,11 @@ footer .copy{text-align:center;font-size:.74rem;padding-top:20px;opacity:.7}
     </div>
   </div>
 </div></section>
-${c.sec.services ? `<section id="plans" style="background:var(--soft)"><div class="wrap">
+${c.sec.services && c.demo ? `<section id="plans" style="background:var(--soft)"><div class="wrap">
   <div class="shead"><div class="eb">MEMBERSHIP</div><h2>${c.esc(c.servicesTitle)}</h2><p>${c.list.map(x => c.esc(x.t)).join(' · ')}</p></div>
   <div class="plans">${c.plans}</div>
 </div></section>` : ''}
-<section><div class="wrap">
+<section${c.demo ? '' : ' id="plans"'}><div class="wrap">
   <div class="shead"><div class="eb">SERVICES</div><h2>${c.esc(c.servicesTitle)}</h2><p>كل خدمة ليها تفاصيلها — دوس «عرض الخدمة» تشوف الشرح، أو «اطلب» تكلمنا على واتساب.</p></div>
   <div class="srows">${c.list.map((x, i) => `<div class="srow"><div class="sn">${String(i + 1).padStart(2, '0')}</div><div><b>${c.esc(x.t)}</b><p>${c.esc(x.x)}${x.price ? ` <span class="sprice">${c.esc(x.price)}</span>` : ''}</p>${c.act(i, x.t)}</div></div>`).join('')}</div>
 </div></section>
@@ -801,7 +801,7 @@ footer .copy{text-align:center;font-size:.73rem;padding-top:18px;opacity:.7}
     <div>
       <div class="shead" style="margin-bottom:16px"><div class="eb">عن العيادة</div><h2>${c.esc(c.whyTitle)}</h2><p>${c.T(c.bookingText)}</p></div>
       <div class="checks">${c.whyChecks}</div>
-      <div class="statrow">${c.stats}</div>
+      ${c.stats ? `<div class="statrow">${c.stats}</div>` : ''}
     </div>
   </div>
 </div></section>

@@ -135,15 +135,25 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 .pm-x{border:0;background:transparent;font-size:1.6rem;line-height:1;color:#8A9AA3;cursor:pointer}
 .pm-body{padding:12px 14px;overflow:auto}
 .pm-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid #E7EEF0;font-size:.76rem;color:#6B7C86}
-.prow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E7EEF0;border-radius:12px;margin-bottom:8px;background:#fff}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;border:1px solid #E7EEF0;border-radius:12px;margin-bottom:8px;background:#fff}
 .prow:hover{border-color:#BFE3DA;background:#F7FCFB}
 .prow .sw{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem}
 .prow .inf{flex:1;min-width:0}
 .prow .inf b{display:block;font-size:.9rem;color:#0C1A22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow .inf small{display:block;color:#6B7C86;font-size:.72rem;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow .th{font-size:.68rem;color:#4B5A68;background:#F1F6F5;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.prow .go{flex:none}
+.prow .go{flex:none;margin-inline-start:auto}
+.prow .meta{display:flex;align-items:center;gap:8px}
 .prow .live{flex:none;font-size:.74rem;color:#0F6B5C;border-bottom:1px solid rgba(15,107,92,.3)}
+@media(max-width:560px){
+ .pm-box{max-height:88vh}
+ .pm-hd{padding:16px 16px 12px}
+ .pm-body{padding:10px}
+ .prow{gap:8px 10px;padding:11px}
+ .prow .inf{flex:1 1 55%}
+ .prow .meta{flex-basis:100%;order:3;padding-inline-start:0;gap:6px;flex-wrap:wrap}
+ .prow .go{margin-inline-start:0}
+}
 .pm-empty{text-align:center;color:#6B7C86;font-size:.86rem;padding:34px 10px}
 .side.pane.loading{pointer-events:none;opacity:.55;transition:.15s}
 .toast{position:fixed;inset-inline:0;bottom:22px;z-index:400;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:.25s}
@@ -492,9 +502,7 @@ function renderPages(rows) {
     return `<div class="prow">
       <span class="sw" style="background:${th.a}">${name.trim().charAt(0) || '?'}</span>
       <div class="inf"><b>${name}</b><small>demos/${clean(slug)}/</small></div>
-      <span class="th">${clean((rec && rec.themeLabel) || th.label)}</span>
-      <span class="th">${when}</span>
-      <a class="live" href="https://moamr535-max.github.io/demos/${clean(slug)}/" target="_blank" rel="noopener">زور</a>
+      <div class="meta"><span class="th">${clean((rec && rec.themeLabel) || th.label)}</span><span class="th">${when}</span><a class="live" href="https://moamr535-max.github.io/demos/${clean(slug)}/" target="_blank" rel="noopener">زور</a></div>
       <button class="btn btn-p btn-sm go" data-open-page="${clean(slug)}">افتح</button>
     </div>`;
   }).join('');

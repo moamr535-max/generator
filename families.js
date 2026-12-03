@@ -565,7 +565,7 @@ ${c.sec.services ? `<section id="plans" style="background:var(--soft)"><div clas
 </div></section>` : ''}
 <section><div class="wrap">
   <div class="shead"><div class="eb">SERVICES</div><h2>${c.esc(c.servicesTitle)}</h2><p>كل خدمة ليها تفاصيلها — دوس «عرض الخدمة» تشوف الشرح، أو «اطلب» تكلمنا على واتساب.</p></div>
-  <div class="srows">${c.list.map((x, i) => `<div class="srow"><div class="sn">${String(i + 1).padStart(2, '0')}</div><div><b>${c.esc(x.t)}</b><p>${c.esc(x.x)}</p>${c.act(i, x.t)}</div></div>`).join('')}</div>
+  <div class="srows">${c.list.map((x, i) => `<div class="srow"><div class="sn">${String(i + 1).padStart(2, '0')}</div><div><b>${c.esc(x.t)}</b><p>${c.esc(x.x)}${x.price ? ` <span class="sprice">${c.esc(x.price)}</span>` : ''}</p>${c.act(i, x.t)}</div></div>`).join('')}</div>
 </div></section>
 <section style="background:var(--soft)"><div class="wrap">
   <div class="shead"><div class="eb">BUILT FOR YOU</div><h2>${c.esc(c.whyTitle)}</h2></div>
@@ -807,7 +807,7 @@ footer .copy{text-align:center;font-size:.73rem;padding-top:18px;opacity:.7}
 </div></section>
 ${c.sec.services ? `<section id="services" class="soft"><div class="wrap">
   <div class="shead"><div class="eb">الخدمات</div><h2>${c.esc(c.servicesTitle)}</h2><p>خدمات توضيحية للعرض — تُستبدل بخدمات النشاط الفعلية قبل النشر.</p></div>
-  <div class="sgrid">${c.list.map((x, i) => `<article class="scard"><div class="ic">${c.svg(c.type, i)}</div><h3>${c.esc(x.t)}</h3><p>${c.esc(x.x)}</p>${c.act(i, x.t)}</article>`).join('')}</div>
+  <div class="sgrid">${c.list.map((x, i) => `<article class="scard"><div class="ic">${c.svg(c.type, i)}</div><h3>${c.esc(x.t)}</h3><p>${c.esc(x.x)}${x.price ? ` <span class="sprice">${c.esc(x.price)}</span>` : ''}</p>${c.act(i, x.t)}</article>`).join('')}</div>
 </div></section>` : ''}
 ${c.sec.why ? `<section><div class="wrap">
   <div class="shead"><div class="eb">أسلوبنا في الرعاية</div><h2>ليه تختارنا؟</h2></div>

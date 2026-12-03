@@ -141,10 +141,13 @@ export function renderSite(d) {
   const svg = (type, i) => { const set = ICON[type] || ICON.service; const k = set[i % set.length];
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PATH[k]}</svg>`; };
   const act = (i, t) => `<div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="${i}">عرض الخدمة</button><a class="btn btn-p btn-sm" href="${waLink('السلام عليكم، عايز أطلب ' + t)}">اطلب</a></div>`;
-  const svcCards = list.map((x, i) => `<article class="card"><div class="ic">${svg(d.type, i)}</div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${act(i, x.t)}</article>`).join('');
-  const svcList = list.map((x, i) => `<div class="item"><div class="no">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${act(i, x.t)}</div></div>`).join('');
-  const svcRows = list.map((x, i) => `<tr><td>${esc(x.t)}${act(i, x.t)}</td><td>${esc(x.x)}</td><td>${String(i + 1).padStart(2, '0')}</td></tr>`).join('');
-  const svcRowsBig = list.map((x, i) => `<div class="row"><div class="big">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${act(i, x.t)}</div></div>`).join('');
+  /* a price only appears when the page has one, so pages without prices render
+     exactly as before */
+  const sprice = x => (x && x.price ? ` <span class="sprice">${esc(x.price)}</span>` : '');
+  const svcCards = list.map((x, i) => `<article class="card"><div class="ic">${svg(d.type, i)}</div><h3>${esc(x.t)}</h3><p>${esc(x.x)}${sprice(x)}</p>${act(i, x.t)}</article>`).join('');
+  const svcList = list.map((x, i) => `<div class="item"><div class="no">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}${sprice(x)}</p>${act(i, x.t)}</div></div>`).join('');
+  const svcRows = list.map((x, i) => `<tr><td>${esc(x.t)}${act(i, x.t)}</td><td>${esc(x.x)}${sprice(x)}</td><td>${String(i + 1).padStart(2, '0')}</td></tr>`).join('');
+  const svcRowsBig = list.map((x, i) => `<div class="row"><div class="big">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}${sprice(x)}</p>${act(i, x.t)}</div></div>`).join('');
   const why = p.why.map(([t, x]) => `<div class="why"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
   const whyRows = p.why.map(([t, x]) => `<div class="w"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('');
   const whyChecks = p.why.map(([t, x]) => `<div class="chk"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
@@ -204,7 +207,7 @@ window.__WA=${JSON.stringify(wa)};
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
-<style>.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+<style>${list.some(x => x.price) ? '.sprice{display:block;width:fit-content;margin-top:8px;padding:3px 12px;border:1px solid var(--a);border-radius:99px;font-weight:800;font-size:.92em;color:var(--a)}' : ''}.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
 .svc-dlg.on{display:flex}
 .svc-box{background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;max-width:460px;width:100%;padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 .svc-box .svc-eb{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--a,#0F6B5C);margin-bottom:8px}

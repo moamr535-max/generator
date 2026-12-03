@@ -44,107 +44,158 @@ PROFILES.store = { ...PROFILES.service, label:'متجر / منتجات', kicker:
   h1:'{name} — منتجات مختارة وتوصيل لكل مصر', sub:'منتجات مختارة بعناية، دفع عند الاستلام، وتوصيل في ٢٤–٤٨ ساعة.',
   cta:'اطلب على واتساب', cta2:'شوف المنتجات', servicesTitle:'الأقسام', whyTitle:'ليه تشتري مننا',
   bookingTitle:'اطلب دلوقتي', bookingText:'ابعتلنا المنتج اللي عايزه على الواتساب، وهنأكدلك السعر والتوصيل.' };
+
+export const THEMES = {
+  teal:   { label:'أخضر طبي',    a:'#0F6B5C', a2:'#0A4A40', bg:'#FBFCFC', card:'#FFFFFF', soft:'#F1F6F5', line:'#E3ECEA', ink:'#16202B', ink2:'#4B5A68', mute:'#7C8A97', foot:'#12212B', footText:'#9DB0BD' },
+  navy:   { label:'أزرق مؤسسي',  a:'#17406B', a2:'#0D2843', bg:'#FAFBFD', card:'#FFFFFF', soft:'#EFF3F9', line:'#E1E8F1', ink:'#141C26', ink2:'#47566A', mute:'#7A8798', foot:'#101B28', footText:'#9AAABC' },
+  plum:   { label:'بنفسجي أنيق', a:'#5B2A86', a2:'#3D1A5C', bg:'#FCFBFD', card:'#FFFFFF', soft:'#F5F1FA', line:'#EAE3F1', ink:'#1B1523', ink2:'#544A61', mute:'#8A8195', foot:'#1A1424', footText:'#A79DB3' },
+  ember:  { label:'دافي برتقالي', a:'#B4471F', a2:'#8A3415', bg:'#FDFBF8', card:'#FFFFFF', soft:'#FBF1EA', line:'#F0E2D7', ink:'#221A15', ink2:'#5D4C41', mute:'#94837A', foot:'#231812', footText:'#BFA79A' },
+  forest: { label:'أخضر طبيعي',  a:'#1F6B3A', a2:'#144D29', bg:'#FBFDFB', card:'#FFFFFF', soft:'#EFF7F1', line:'#DFEDE3', ink:'#16211A', ink2:'#48594E', mute:'#7E8F84', foot:'#0F1A13', footText:'#9BB0A1' },
+  rose:   { label:'وردي هادي',   a:'#9D174D', a2:'#7A113C', bg:'#FDFBFC', card:'#FFFFFF', soft:'#FBF0F4', line:'#F0DFE6', ink:'#211520', ink2:'#5C4952', mute:'#95808A', foot:'#20121A', footText:'#BEA3AE' },
+  night:  { label:'ليلي داكن',   a:'#5EEAD4', a2:'#2DD4BF', bg:'#0B1218', card:'#121C24', soft:'#16232D', line:'#1F2E3A', ink:'#EAF2F7', ink2:'#B9C8D3', mute:'#8FA3B1', foot:'#070D12', footText:'#8FA3B1', dark:true }
+};
+
+export const FONTS = {
+  cairo:   { label:'كايرو', css:'Cairo:wght@400;600;700;800', family:'Cairo' },
+  tajawal: { label:'تجوال', css:'Tajawal:wght@400;500;700;800', family:'Tajawal' },
+  almarai: { label:'المراعي', css:'Almarai:wght@400;700;800', family:'Almarai' },
+  messiri: { label:'المسيري', css:'El+Messiri:wght@400;600;700', family:'El Messiri' },
+  plex:    { label:'IBM بلكس', css:'IBM+Plex+Sans+Arabic:wght@400;500;600;700', family:'IBM Plex Sans Arabic' }
+};
+
+export const RADII = { soft:'دائري', round:'أكثر استدارة', sharp:'حواف حادة' };
+const R = { soft:18, round:26, sharp:8 };
+
+export const SECTIONS = [
+  ['services','الخدمات / البرامج'],
+  ['why','ليه إحنا'],
+  ['steps','الخطوات'],
+  ['reviews','آراء العملاء'],
+  ['band','بانر الحجز / العرض'],
+  ['faq','الأسئلة الشائعة']
+];
+
+export function defaultData(type = 'clinic') {
+  return { name:'', type, city:'', phone:'', phoneText:'', address:'', hours:'', slug:'',
+    theme:'teal', color:'', font:'cairo', radius:'soft', h1:'', sub:'', cta:'', badge:'', photo:'',
+    services:null, sections:{ services:true, why:true, steps:true, reviews:true, band:true, faq:true } };
+}
+
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fill = (t, d) => String(t).replace(/\{(\w+)\}/g, (_, k) => d[k] ?? '');
+
 export function renderSite(d) {
   const p = PROFILES[d.type] || PROFILES.service;
-  const name = d.name || 'اسم النشاط', city = d.city || 'مدينتك';
-  const accent = d.color || '#0F6B5C';
+  const name = (d.name || '').trim() || 'اسم النشاط';
+  const city = (d.city || '').trim() || 'مدينتك';
+  const th = THEMES[d.theme] || THEMES.teal;
+  const accent = d.color || th.a;
+  const font = FONTS[d.font] || FONTS.cairo;
+  const r = R[d.radius] || R.soft;
   const wa = String(d.phone || '').replace(/\D/g, '');
   const waLink = (msg) => `https://wa.me/${wa}?text=${encodeURIComponent(msg || '')}`;
   const T = s => esc(fill(s, { name, city }));
+  const h1 = d.h1 ? d.h1 : fill(p.h1, { name, city });
+  const sub = d.sub ? d.sub : fill(p.sub, { name, city });
+  const cta = d.cta || p.cta;
+  const sec = Object.assign({ services:true, why:true, steps:true, reviews:true, band:true, faq:true }, d.sections || {});
+  const services = (Array.isArray(d.services) && d.services.length ? d.services : p.services)
+    .filter(s => s && (s.t || s.x)).slice(0, 6);
   const photo = d.photo
     ? `<img src="${esc(d.photo)}" alt="${esc(name)}">`
     : `<div class="ph"><span>${esc(name.trim().charAt(0))}</span><b>${esc(name)}</b><small>${esc(city)}</small></div>`;
-  const svc = p.services.map(([t, x], i) => `<article class="card"><div class="ic">${['✦','◈','❖'][i % 3]}</div><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`).join('');
+  const svc = services.map((s, i) => `<article class="card"><div class="ic">${['✦','◈','❖','◆','✧','◇'][i % 6]}</div><h3>${esc(s.t || '')}</h3><p>${esc(s.x || '')}</p></article>`).join('');
   const why = p.why.map(([t, x]) => `<div class="why"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
   const steps = p.steps.map(([t, x], i) => `<div class="step"><span class="n">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('');
   const revs = p.reviews.map(([q, n, m]) => `<figure class="rev"><div class="q">★★★★★</div><blockquote>${esc(q)}</blockquote><figcaption><span class="av">${esc(n.charAt(0))}</span><div><b>${esc(n)}</b><small>${esc(m)}</small></div></figcaption></figure>`).join('');
   const faq = p.faq.map(([q, a]) => `<details><summary>${T(q)}</summary><p>${T(a)}</p></details>`).join('');
+  const footerLine = [city, d.address].filter(Boolean).map(esc).join(' — ');
   return `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} | ${esc(city)}</title>
-<meta name="description" content="${T(p.sub)}">
+<meta name="description" content="${T(sub)}">
 <meta name="theme-color" content="${esc(accent)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=${font.css}&display=swap" rel="stylesheet">
 <style>
-:root{--a:${esc(accent)};--ink:#16202B;--ink2:#4B5A68;--mute:#7C8A97;--bg:#FBFCFC;--soft:#F2F6F6;--line:#E5ECEC}
+:root{--a:${esc(accent)};--a2:${esc(th.a2)};--bg:${esc(th.bg)};--card:${esc(th.card)};--soft:${esc(th.soft)};--line:${esc(th.line)};--ink:${esc(th.ink)};--ink2:${esc(th.ink2)};--mute:${esc(th.mute)};--foot:${esc(th.foot)};--footText:${esc(th.footText)};--r:${r}px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'${font.family}',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,100% - 36px);margin-inline:auto}
 h1,h2,h3{line-height:1.3;font-weight:800}
-.top{background:var(--a);color:#fff;font-size:.8rem;text-align:center;padding:8px 14px;font-weight:600}
-header{position:sticky;top:0;z-index:50;background:rgba(251,252,252,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{background:var(--a);color:${th.dark ? '#06231F' : '#fff'};font-size:.8rem;text-align:center;padding:8px 14px;font-weight:700}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:14px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
-.logo i{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.logo i{width:40px;height:40px;border-radius:calc(var(--r) * .66);background:var(--a);color:${th.dark ? '#06231F' : '#fff'};display:grid;place-items:center;font-style:normal;font-weight:800}
+.logo small{display:block;font-size:.66rem;color:var(--mute);font-weight:600}
 .nav .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:.96rem;transition:.2s;border:1.5px solid transparent}
-.btn-p{background:var(--a);color:#fff;box-shadow:0 14px 26px -16px var(--a)}
-.btn-p:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.btn-o{border-color:var(--line);background:#fff;color:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:calc(var(--r) * .66);font-weight:700;font-size:.96rem;transition:.2s;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--a);color:${th.dark ? '#06231F' : '#fff'};box-shadow:0 14px 26px -18px var(--a)}
+.btn-p:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.btn-o{border-color:var(--line);background:var(--card);color:var(--a)}
 .btn-o:hover{border-color:var(--a)}
 .sm{padding:10px 18px;font-size:.88rem}
 .hero{padding:56px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
-.kick{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:.82rem;font-weight:700;color:var(--a);margin-bottom:18px}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:.82rem;font-weight:700;color:var(--a);margin-bottom:18px}
 .kick i{width:7px;height:7px;border-radius:50%;background:var(--a)}
 h1{font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.01em}
 .sub{color:var(--ink2);font-size:1.04rem;max-width:470px;margin:16px 0 26px}
 .cta{display:flex;gap:11px;flex-wrap:wrap}
 .hero .shot{position:relative}
-.hero .shot img{border-radius:24px;width:100%;aspect-ratio:4/3.9;object-fit:cover;box-shadow:0 26px 50px -30px rgba(22,32,43,.55)}
-.ph{aspect-ratio:4/3.6;border-radius:24px;background:linear-gradient(150deg,var(--a),#12222E);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 26px 50px -30px rgba(22,32,43,.55)}
-.ph span{font-size:4.4rem;font-weight:800;opacity:.9;line-height:1}
-.ph b{font-size:1.15rem}.ph small{opacity:.7;font-size:.85rem}
+.hero .shot img{border-radius:var(--r);width:100%;aspect-ratio:4/3.9;object-fit:cover;box-shadow:0 26px 50px -34px rgba(10,20,30,.6)}
+.ph{aspect-ratio:4/3.6;border-radius:var(--r);background:linear-gradient(150deg,var(--a),var(--a2));color:${th.dark ? '#06231F' : '#fff'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 26px 50px -34px rgba(10,20,30,.6)}
+.ph span{font-size:4.4rem;font-weight:800;opacity:.92;line-height:1}
+.ph b{font-size:1.15rem}.ph small{opacity:.75;font-size:.85rem}
 section{padding:64px 0}
-.head{text-align:center;max-width:600px;margin:0 auto 36px}
+section+section{padding-top:0}
+.head{text-align:center;max-width:620px;margin:0 auto 36px}
 .head .eb{color:var(--a);font-weight:800;font-size:.8rem;letter-spacing:.06em;margin-bottom:6px}
 h2{font-size:clamp(1.45rem,2.7vw,2rem)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
-.card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -30px rgba(22,32,43,.5);border-color:var(--a)}
-.card .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--a);display:grid;place-items:center;font-size:1.1rem;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -34px rgba(10,20,30,.55);border-color:var(--a)}
+.card .ic{width:44px;height:44px;border-radius:calc(var(--r) * .6);background:var(--soft);color:var(--a);display:grid;place-items:center;font-size:1.1rem;margin-bottom:14px}
 .card h3{font-size:1.03rem;margin-bottom:6px}
 .card p{font-size:.87rem;color:var(--mute);line-height:1.75}
 .whys{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.why{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:12px;align-items:flex-start}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;gap:12px;align-items:flex-start}
 .why .tick{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--a);display:grid;place-items:center;font-weight:800;flex:none;font-size:.85rem}
 .why b{font-size:.98rem;display:block;margin-bottom:3px}
 .why p{font-size:.85rem;color:var(--mute);line-height:1.7}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
-.step .n{width:30px;height:30px;border-radius:9px;background:var(--a);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-bottom:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step .n{width:30px;height:30px;border-radius:calc(var(--r) * .5);background:var(--a);color:${th.dark ? '#06231F' : '#fff'};display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-bottom:12px}
 .step h3{font-size:.96rem;margin-bottom:5px}
 .step p{font-size:.84rem;color:var(--mute);line-height:1.7}
 .revs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.rev{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
 .rev .q{color:#E0A32E;letter-spacing:2px;font-size:.9rem;margin-bottom:8px}
 .rev blockquote{font-size:.92rem;color:var(--ink2);line-height:1.9}
 .rev figcaption{display:flex;align-items:center;gap:10px;margin-top:14px}
 .rev .av{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--a);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
 .rev b{font-size:.87rem;display:block}.rev small{color:var(--mute);font-size:.75rem}
-.band{background:linear-gradient(150deg,var(--a),#102A38);border-radius:24px;padding:44px;text-align:center;color:#fff}
-.band h2{color:#fff;margin-bottom:10px}
-.band p{color:rgba(255,255,255,.82);font-size:.96rem;max-width:520px;margin:0 auto 22px}
-.band .btn{background:#fff;color:var(--a);padding:15px 32px;font-size:1.02rem}
+.band{background:linear-gradient(150deg,var(--a),var(--a2));border-radius:calc(var(--r) * 1.3);padding:44px;text-align:center;color:${th.dark ? '#06231F' : '#fff'}}
+.band h2{color:inherit;margin-bottom:10px}
+.band p{opacity:.86;font-size:.96rem;max-width:520px;margin:0 auto 22px}
+.band .btn{background:${th.dark ? '#06231F' : '#fff'};color:${th.dark ? '#EAF2F7' : accent};padding:15px 32px;font-size:1.02rem}
 .faq{max-width:780px;margin:0 auto}
-details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 20px;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .72);padding:16px 20px;margin-bottom:10px}
 summary{font-weight:700;font-size:.94rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--a);font-size:1.25rem;font-weight:700;line-height:1}
 details[open] summary:after{content:"−"}
 details p{font-size:.88rem;color:var(--mute);line-height:1.9;padding-top:8px}
-footer{background:#12212B;color:#9DB0BD;padding:44px 0 22px}
+footer{background:var(--foot);color:var(--footText);padding:44px 0 22px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
 footer b{color:#fff;display:block;margin-bottom:6px}
 footer p,footer a{font-size:.86rem;line-height:2}
 footer a:hover{color:#fff}
-.copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;color:#7E93A1}
+.copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;color:var(--footText);opacity:.85}
 .sticky{display:none}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:1fr;gap:28px}
@@ -159,58 +210,58 @@ footer a:hover{color:#fff}
  .hero{padding:30px 0 40px}
  section{padding:44px 0}
  h1{font-size:1.65rem}
- .sticky{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px;gap:10px;backdrop-filter:blur(8px)}
+ .sticky{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:60;background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--line);padding:10px 14px;gap:10px;backdrop-filter:blur(8px)}
  .sticky .btn{flex:1}
  body{padding-bottom:72px}
 }
 </style></head><body>
-<div class="top">${T(p.kicker)} — ${esc(name)}</div>
+<div class="top">${d.badge ? esc(d.badge) : `${T(p.kicker)} — ${esc(name)}`}</div>
 <header><div class="wrap nav">
-  <a href="#" class="logo"><i>${esc(name.trim().charAt(0))}</i><span>${esc(name)}<small style="display:block;font-size:.66rem;color:var(--mute);font-weight:600">${esc(city)}</small></span></a>
+  <a href="#top" class="logo"><i>${esc(name.trim().charAt(0))}</i><span>${esc(name)}<small>${esc(city)}</small></span></a>
   <span class="sp"></span>
-  <a class="btn btn-p sm" href="${waLink('السلام عليكم، عايز أعرف تفاصيل أكتر عن ' + name)}">${esc(p.cta)}</a>
+  <a class="btn btn-p sm" href="${waLink('السلام عليكم، عايز أعرف تفاصيل أكتر عن ' + name)}">${esc(cta)}</a>
 </div></header>
-<div class="hero"><div class="wrap">
+<div class="hero" id="top"><div class="wrap">
   <div>
     <span class="kick"><i></i>${T(p.kicker)}</span>
-    <h1>${T(p.h1)}</h1>
-    <p class="sub">${T(p.sub)}</p>
+    <h1>${T(h1)}</h1>
+    <p class="sub">${T(sub)}</p>
     <div class="cta">
-      <a class="btn btn-p" href="${waLink('السلام عليكم، عايز أحجز في ' + name)}">${esc(p.cta)}</a>
-      <a class="btn btn-o" href="#services">${esc(p.cta2)}</a>
+      <a class="btn btn-p" href="${waLink('السلام عليكم، عايز أحجز في ' + name)}">${esc(cta)}</a>
+      ${sec.services ? `<a class="btn btn-o" href="#services">${esc(p.cta2)}</a>` : ''}
     </div>
   </div>
   <div class="shot">${photo}</div>
 </div></div>
-<section id="services"><div class="wrap">
+${sec.services ? `<section id="services"><div class="wrap">
   <div class="head"><div class="eb">الخدمات</div><h2>${esc(p.servicesTitle)}</h2></div>
   <div class="grid3">${svc}</div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
+</div></section>` : ''}
+${sec.why ? `<section><div class="wrap">
   <div class="head"><div class="eb">ليه إحنا</div><h2>${esc(p.whyTitle)}</h2></div>
   <div class="whys">${why}</div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
+</div></section>` : ''}
+${sec.steps ? `<section><div class="wrap">
   <div class="head"><div class="eb">الخطوات</div><h2>${esc(p.stepsTitle)}</h2></div>
   <div class="steps">${steps}</div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
+</div></section>` : ''}
+${sec.reviews ? `<section><div class="wrap">
   <div class="head"><div class="eb">آراء العملاء</div><h2>كلام من اللي جرّبوا</h2></div>
   <div class="revs">${revs}</div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
+</div></section>` : ''}
+${sec.band ? `<section><div class="wrap">
   <div class="band"><h2>${esc(p.bookingTitle)}</h2><p>${T(p.bookingText)}</p>
   <a class="btn" href="${waLink('السلام عليكم، عايز أحجز في ' + name + ' — ' + city)}">كلمنا على واتساب</a></div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
+</div></section>` : ''}
+${sec.faq ? `<section><div class="wrap">
   <div class="head"><div class="eb">أسئلة متكررة</div><h2>أسئلة بتتكرر</h2></div>
   <div class="faq">${faq}</div>
-</div></section>
+</div></section>` : ''}
 <footer><div class="wrap">
-  <div><b>${esc(name)}</b><p>${esc(city)} — مصر<br>واتساب: ${esc(d.phoneText || d.phone || '')}</p></div>
-  <div><b>تواصل</b><p><a href="${waLink('السلام عليكم')}">واتساب</a><br><a href="#services">${esc(p.servicesTitle)}</a></p></div>
-  <div class="copy" style="width:100%;margin-top:0">© ${new Date().getFullYear()} ${esc(name)} — صفحة تجريبية أُنشئت بقالب جاهز.</div>
+  <div><b>${esc(name)}</b><p>${footerLine || esc(city)}<br>${d.hours ? 'المواعيد: ' + esc(d.hours) + '<br>' : ''}واتساب: ${esc(d.phoneText || d.phone || '')}</p></div>
+  <div><b>تواصل</b><p><a href="${waLink('السلام عليكم')}">واتساب</a><br>${sec.services ? `<a href="#services">${esc(p.servicesTitle)}</a>` : ''}</p></div>
+  <div class="copy" style="width:100%;margin-top:0">© ${new Date().getFullYear()} ${esc(name)} — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div>
 </div></footer>
-<div class="sticky"><a class="btn btn-p" href="${waLink('السلام عليكم، عايز أحجز في ' + name)}">${esc(p.cta)}</a></div>
+<div class="sticky"><a class="btn btn-p" href="${waLink('السلام عليكم، عايز أحجز في ' + name)}">${esc(cta)}</a></div>
 </body></html>`;
 }

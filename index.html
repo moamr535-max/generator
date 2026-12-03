@@ -647,6 +647,7 @@ async function publish() {
     const url = `https://moamr535-max.github.io/demos/${slug}/`;
     $('live').href = url; $('live').textContent = url;
     $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(name0() + '\n' + url);
+    slugLocked = true;            /* same URL on every later publish of this page */
     $('out').classList.add('on');
     watchLive(url);
     save();

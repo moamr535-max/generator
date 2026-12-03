@@ -467,7 +467,11 @@ function pageRecord(photoPath) {
    photo all land together and the photo is a real file with no size ceiling */
 async function commitOnce(slug, files) {
   const R = `/repos/${GH_OWNER}/${GH_REPO}`;
-  const ref = await api(`${R}/git/ref/heads/main`);
+  /* GitHub's API answers from a CDN cache for up to a minute, so a plain GET of
+     the ref can hand back the sha we already published on top of. The random
+     query string makes each read unique; without it the new commit's parent is
+     stale and the ref update is rejected as "not a fast forward". */
+  const ref = await api(`${R}/git/ref/heads/main?nc=${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
   if (ref.status !== 200 || !ref.body || !ref.body.object) throw new Error('مش لاقي فرع main في المستودع');
   const head = ref.body.object.sha;
   const parent = await api(`${R}/git/commits/${head}`);
@@ -603,7 +607,7 @@ $('saveToken').onclick = () => {
 /* ---------- publish ---------- */
 async function api(path, opts = {}) {
   const tok = ($('token').value || localStorage.getItem('gh_token') || '').trim();
-  const r = await fetch('https://api.github.com' + path, { ...opts,
+  const r = await fetch('https://api.github.com' + path, { ...opts, cache: 'no-store',
     headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } });
   const body = r.status === 404 ? null : await r.json();
   if (!r.ok && r.status !== 404) {

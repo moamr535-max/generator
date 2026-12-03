@@ -49,7 +49,9 @@ export const THEMES = {
   split:   { label:'كلاسيك (كروت)', family:'split',     a:'#0F6B5C', a2:'#0A4A40', gold:'#E0A32E', bg:'#FBFCFC', card:'#FFFFFF', soft:'#F1F6F5', line:'#E3ECEA', ink:'#16202B', ink2:'#4B5A68', mute:'#7C8A97', foot:'#12212B', footText:'#9DB0BD', font:'cairo', radius:'soft' },
   iron:    { label:'حديدي داكن',  family:'iron',      a:'#FF6B2C', a2:'#E4551A', gold:'#FFB48F', bg:'#101010', card:'#191919', soft:'#202020', line:'#2C2C2C', ink:'#F6F6F6', ink2:'#C9C9C9', mute:'#8C8C8C', foot:'#0A0A0A', footText:'#9A9A9A', dark:true, font:'cairo', radius:'sharp' },
   dental:  { label:'عيادة (كحلي/ذهبي)', family:'editorial', a:'#173B55', a2:'#0F2A3D', gold:'#B08A4A', bg:'#F3F8FA', card:'#FFFFFF', soft:'#E9F0F1', line:'#D8E4E7', ink:'#12232E', ink2:'#4C606B', mute:'#7B8991', foot:'#0E2532', footText:'#A8BCC4', font:'cairo', radius:'soft' },
-  boutique:{ label:'دافي (بوتيك)', family:'boutique',  a:'#8C5A2B', a2:'#6B431E', gold:'#C49A5E', bg:'#FBF7F1', card:'#FFFDF9', soft:'#F6EFE4', line:'#EADFCE', ink:'#241B12', ink2:'#5C4C3B', mute:'#95836F', foot:'#241A11', footText:'#C2AE97', font:'cairo', radius:'round' }
+  boutique:{ label:'دافي (بوتيك)', family:'boutique',  a:'#8C5A2B', a2:'#6B431E', gold:'#C49A5E', bg:'#FBF7F1', card:'#FFFDF9', soft:'#F6EFE4', line:'#EADFCE', ink:'#241B12', ink2:'#5C4C3B', mute:'#95836F', foot:'#241A11', footText:'#C2AE97', font:'cairo', radius:'round' },
+  refgym:  { label:'جيم داكن (IRON HOUSE)', family:'refgym', a:'#FF6B2C', a2:'#E4551A', gold:'#FFB48F', bg:'#0B0B0B', card:'#151515', soft:'#111111', line:'#262626', ink:'#F7F7F7', ink2:'#C6C6C6', mute:'#8A8A8A', foot:'#050505', footText:'#9A9A9A', dark:true, font:'cairo', radius:'sharp' },
+  refclinic:{ label:'عيادة (كلينيك)', family:'refclinic', a:'#173B55', a2:'#0F2A3D', gold:'#D9C6A5', bg:'#FFFFFF', card:'#FFFFFF', soft:'#F3F8FA', line:'#E1EAEE', ink:'#12232E', ink2:'#4C606B', mute:'#7B8991', foot:'#102F45', footText:'#CBDCE5', font:'cairo', radius:'soft' }
 };
 
 export const FONTS = {
@@ -74,7 +76,7 @@ export const SECTIONS = [
 
 export function defaultData(type = 'clinic') {
   return { name:'', type, city:'', phone:'', phoneText:'', address:'', hours:'', slug:'',
-    theme:'teal', color:'', font:'cairo', radius:'soft', h1:'', sub:'', cta:'', badge:'', photo:'',
+    theme:'split', color:'', font:'cairo', radius:'soft', h1:'', sub:'', cta:'', badge:'', photo:'',
     services:null, sections:{ services:true, why:true, steps:true, reviews:true, band:true, faq:true } };
 }
 
@@ -138,10 +140,11 @@ export function renderSite(d) {
   };
   const svg = (type, i) => { const set = ICON[type] || ICON.service; const k = set[i % set.length];
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PATH[k]}</svg>`; };
-  const svcCards = list.map((x, i) => `<article class="card"><div class="ic">${svg(d.type, i)}</div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></article>`).join('');
-  const svcList = list.map((x, i) => `<div class="item"><div class="no">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></div></div>`).join('');
-  const svcRows = list.map((x, i) => `<tr><td>${esc(x.t)}</td><td>${esc(x.x)}</td><td>${String(i + 1).padStart(2, '0')}</td></tr>`).join('');
-  const svcRowsBig = list.map((x, i) => `<div class="row"><div class="big">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></div></div>`).join('');
+  const act = (i, t) => `<div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="${i}">عرض الخدمة</button><a class="btn btn-p btn-sm" href="${waLink('السلام عليكم، عايز أطلب ' + t)}">اطلب</a></div>`;
+  const svcCards = list.map((x, i) => `<article class="card"><div class="ic">${svg(d.type, i)}</div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${act(i, x.t)}</article>`).join('');
+  const svcList = list.map((x, i) => `<div class="item"><div class="no">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${act(i, x.t)}</div></div>`).join('');
+  const svcRows = list.map((x, i) => `<tr><td>${esc(x.t)}${act(i, x.t)}</td><td>${esc(x.x)}</td><td>${String(i + 1).padStart(2, '0')}</td></tr>`).join('');
+  const svcRowsBig = list.map((x, i) => `<div class="row"><div class="big">${String(i + 1).padStart(2, '0')}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${act(i, x.t)}</div></div>`).join('');
   const why = p.why.map(([t, x]) => `<div class="why"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
   const whyRows = p.why.map(([t, x]) => `<div class="w"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('');
   const whyChecks = p.why.map(([t, x]) => `<div class="chk"><span class="tick">✓</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join('');
@@ -158,6 +161,18 @@ export function renderSite(d) {
                    ['المتوسط','٩٠٠','جنيه / شهر',['كل الخدمات','أولوية في المواعيد','تقرير شهري']],
                    ['الكامل','١٤٠٠','جنيه / شهر',['كل حاجة','متابعة أسبوعية','دعم مباشر']]]
     .map(([n, pr, per, items]) => `<div class="plan"><div class="pn">${n}</div><div class="pr">${pr} <small>${per}</small></div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('');
+  const feat4 = [...p.why, ['رد سريع على الواتساب','بنرد على استفسارك في نفس يوم التواصل.']].slice(0, 4)
+    .map(([t, x], i) => `<div class="f4"><div class="f4ic">${svg(d.type, i)}</div><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('');
+  const team = [['أحمد سامي','المؤسس والمسؤول'],['منة الله حسن','استشاري أول'],['كريم فؤاد','مسؤول المتابعة']]
+    .map(([n, ro], i) => `<article class="tcard"><div class="tph"><span>${esc(n.charAt(0))}</span><em>صورة توضيحية</em></div><div class="tb"><b>${esc(n)}</b><small>${esc(ro)}</small><a href="${waLink('السلام عليكم، عايز أتكلم مع ' + n)}">كلم الفريق</a></div></article>`).join('');
+  const gal4 = ['داخل المكان','التجهيزات','فريق العمل','تفاصيل من الشغل']
+    .map((t, i) => `<figure class="gtile"><div class="gph"><span>${String(i + 1).padStart(2, '0')}</span></div><figcaption>${t}</figcaption></figure>`).join('');
+  const plans = [['الباقة الأساسية','٥٠٠','جنيه / شهر',['الخدمة الأساسية','متابعة على الواتساب','مواعيد مرنة'],false],
+                 ['الباقة الكاملة','٩٠٠','جنيه / شهر',['كل الخدمات','أولوية في المواعيد','تقرير شهري','دعم مباشر'],true],
+                 ['باقة العائلة','١٤٠٠','جنيه / شهر',['حتى ٣ أفراد','كل المزايا','متابعة أسبوعية'],false]]
+    .map(([n, pr, per, items, hot]) => `<article class="pcard${hot ? ' hot' : ''}">${hot ? '<span class="ptag">الأكثر طلباً</span>' : ''}<b class="pname">${n}</b><div class="pnum">${pr}<small>${per}</small></div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul><a class="btn ${hot ? 'btn-p' : 'btn-o'}" href="${waLink('السلام عليكم، عايز أشترك في ' + n)}">اشترك الآن</a></article>`).join('');
+  const slots = ['١١:٠٠ ص','١٢:٣٠ م','٢:٠٠ م','٤:٣٠ م','٦:٠٠ م','٨:٠٠ م']
+    .map((t, i) => `<label class="slot"><input type="radio" name="slot"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('');
   const footerLine = [city, d.address].filter(Boolean).map(esc).join(' — ');
   const c = {
     p, th, font, r, accent, name, city, esc, T, waLink, sec, photo, photoWide,
@@ -167,8 +182,37 @@ export function renderSite(d) {
     bookingTitle: p.bookingTitle, bookingText: p.bookingText,
     phoneText: d.phoneText || d.phone || '', hoursLine: d.hours ? 'المواعيد: ' + esc(d.hours) + '<br>' : '',
     footerLine: footerLine || esc(city), year: new Date().getFullYear(),
-    svcCards, svcList, svcRows, svcRowsBig, why, whyRows, whyChecks, steps, revs, revsStack, faq, stats, overlap, gallery, pricing,
-    rev1: p.reviews[0]
+    svcCards, svcList, svcRows, svcRowsBig, act, list, why, whyRows, whyChecks, steps, revs, revsStack, faq, stats, overlap, gallery, pricing,
+    rev1: p.reviews[0], feat4, team, gal4, plans, slots,
+    waNum: wa, svg, type: d.type, h1b: String(d.h1 || p.h1).replace(/^\{name\}\s*—\s*/, '')
   };
-  return fam(c);
+  const html = fam(c);
+  const kit = `<div id="svcDlg" class="svc-dlg" aria-hidden="true"><div class="svc-box" role="dialog" aria-modal="true"><button type="button" class="svc-x" aria-label="إغلاق">×</button><div class="svc-eb">تفاصيل الخدمة</div><h3 id="svcT"></h3><p id="svcX"></p><a id="svcWa" class="btn btn-p" href="#">اطلب على واتساب</a></div></div>
+<script>
+window.__SVC=${JSON.stringify(list.map(x => ({ t: x.t, x: x.x })))};
+window.__WA=${JSON.stringify(wa)};
+(function(){
+  var d=document.getElementById('svcDlg'), t=document.getElementById('svcT'), x=document.getElementById('svcX'), w=document.getElementById('svcWa');
+  function close(){ d.classList.remove('on'); d.setAttribute('aria-hidden','true'); }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-svc]');
+    if(b){ var s=window.__SVC[+b.dataset.svc]||{}; t.textContent=s.t||''; x.textContent=s.x||'';
+      w.href='https://wa.me/'+window.__WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب '+(s.t||''));
+      d.classList.add('on'); d.setAttribute('aria-hidden','false'); return; }
+    if(e.target.closest('.svc-x') || e.target===d){ close(); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<style>.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.svc-dlg.on{display:flex}
+.svc-box{background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;max-width:460px;width:100%;padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.svc-box .svc-eb{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--a,#0F6B5C);margin-bottom:8px}
+.svc-box h3{font-size:1.2rem;margin-bottom:8px}
+.svc-box p{font-size:.92rem;color:var(--ink2,#555);line-height:1.9;margin-bottom:18px}
+.svc-box .btn{width:100%}
+.svc-x{position:absolute;top:12px;inset-inline-start:14px;border:0;background:transparent;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--mute,#888)}
+.svc-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-sm{padding:9px 14px;font-size:.82rem;border-radius:calc(var(--r,14px) * .5)}</style>`;
+  return html.replace('</body>', kit + '\n</body>');
 }

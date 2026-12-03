@@ -49,7 +49,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shad
 textarea{resize:vertical;min-height:64px;line-height:1.7}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hint{font-size:.72rem;color:var(--mute);margin-top:6px;line-height:1.65}
-.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
 .th{border:2px solid var(--line);border-radius:11px;padding:6px 4px 5px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.15s}
 .th:hover{border-color:#B9CFCB}
 .th[data-on="1"]{border-color:var(--a);box-shadow:0 0 0 3px rgba(15,107,92,.12)}
@@ -276,14 +276,14 @@ function paint() {
   $('phone').value = S.phoneText || S.phone; $('phoneText').value = S.phoneText;
   $('address').value = S.address; $('hours').value = S.hours;
   $('h1').value = S.h1; $('sub').value = S.sub; $('cta').value = S.cta; $('badge').value = S.badge;
-  $('slug').value = S.slug; $('color').value = S.color || (THEMES[S.theme] || THEMES.teal).a;
+  $('slug').value = S.slug; $('color').value = S.color || (THEMES[S.theme] || THEMES.split).a;
   $('token').value = localStorage.getItem('gh_token') || '';
   document.querySelectorAll('[data-th]').forEach(b => b.dataset.on = b.dataset.th === S.theme ? '1' : '0');
   document.querySelectorAll('[data-font]').forEach(b => b.dataset.on = b.dataset.font === S.font ? '1' : '0');
   document.querySelectorAll('[data-rad]').forEach(b => b.dataset.on = b.dataset.rad === S.radius ? '1' : '0');
   document.querySelectorAll('[data-sec]').forEach(c => c.checked = !!S.sections[c.dataset.sec]);
-  const _t = THEMES[S.theme] || THEMES.teal;
-  const _fam = { split:'كروت وأقسام', iron:'داكن · قوائم مرقّمة', editorial:'تحريري · جداول وأسعار', boutique:'بوتيك · صورة متداخلة' }[_t.family] || '';
+  const _t = THEMES[S.theme] || THEMES.split;
+  const _fam = { split:'كروت وأقسام', iron:'داكن · قوائم مرقّمة', editorial:'تحريري · جداول وأسعار', boutique:'بوتيك · صورة متداخلة', refgym:'جيم · هيرو ضخم وكروت أسعار', refclinic:'عيادة · شريط أيقونات ونموذج حجز' }[_t.family] || '';
   $('subTheme').textContent = _t.label + ' · ' + _fam + (S.color ? ' · لون مخصص' : '');
   $('subName').textContent = S.name || 'لسه فاضي';
   $('subSlug').textContent = S.slug ? '/' + S.slug : 'لسه بدون رابط';

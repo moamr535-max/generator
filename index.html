@@ -254,6 +254,17 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
         <div class="out" id="out"><div class="t">✓ اتنشرت</div><a id="live" target="_blank" rel="noopener"></a>
           <div class="acts"><button class="btn btn-o btn-sm" id="copy">انسخ الرابط</button><a class="btn btn-g btn-sm" id="waShare" target="_blank" rel="noopener">ابعتها واتساب</a><button class="btn btn-g btn-sm" id="dl">نزّل HTML</button></div>
         </div>
+        <div class="out" id="outClient" style="display:none;margin-top:12px">
+          <div class="t">لينك تعديل العميل</div>
+          <div class="hint">ده اللينك اللي تبعته لصاحب النشاط. بيفتح صفحة تعديل بسيطة من غير باسورد. هتشوفه مرة واحدة هنا، فانسخه أو ابعته دلوقتي.</div>
+          <a id="clientLink" target="_blank" rel="noopener" style="direction:ltr;display:block;word-break:break-all;font-size:.8rem"></a>
+          <div class="acts"><button class="btn btn-o btn-sm" id="copyClient">انسخ لينك التعديل</button><a class="btn btn-g btn-sm" id="waClient" target="_blank" rel="noopener">ابعته للعميل واتساب</a></div>
+        </div>
+        <div class="out" id="outClientHas" style="display:none;margin-top:12px">
+          <div class="t">لينك التعديل موجود بالفعل</div>
+          <div class="hint">الصفحة دي ليها لينك تعديل اتولد قبل كده ومش بيتعرض تاني. لو العميل ضيّعه، اعمل واحد جديد — القديم هيقف.</div>
+          <div class="acts"><button class="btn btn-o btn-sm" id="rotateClient">اعمل لينك تعديل جديد</button></div>
+        </div>
         <div class="err" id="err"></div>
         <div class="hint">لو نفس الرابط موجود قبل كده، الصفحة بتتحدّث مكانها.</div>
       </div>
@@ -637,6 +648,34 @@ async function api(path, opts = {}) {
 }
 const b64 = s => { const b = new TextEncoder().encode(s); let bin = ''; b.forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
 let busy = false;
+/* the client-editor Worker. Empty = the feature is off and publishing is unaffected. */
+const WORKER_BASE = 'https://client-editor.moamr535.workers.dev';
+async function mintClientLink(slug, rotate) {
+  const r = await fetch(WORKER_BASE + '/api/access/mint', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tokVal() },
+    body: JSON.stringify({ page: slug, rotate: !!rotate })
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.json();
+}
+function showClientLink(slug, link) {
+  $('outClientHas').style.display = 'none';
+  $('outClient').style.display = 'block';
+  $('clientLink').href = link; $('clientLink').textContent = link;
+  $('waClient').href = 'https://wa.me/?text=' + encodeURIComponent('لينك تعديل صفحتك:\n' + link);
+}
+async function offerClientLink(slug, rotate) {
+  if (!WORKER_BASE) return;
+  try {
+    const r = await mintClientLink(slug, rotate);
+    if (r && r.link) showClientLink(slug, r.link);
+    else if (r && r.exists) { $('outClient').style.display = 'none'; $('outClientHas').style.display = 'block'; }
+  } catch (e) {
+    $('outClient').style.display = 'none';
+    $('outClientHas').style.display = 'none';
+  }
+}
 async function publish() {
   if (busy) return;
   const slug = (S.slug || suggest(S.name)).toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-');
@@ -671,6 +710,9 @@ async function publish() {
     const url = `https://moamr535-max.github.io/demos/${slug}/`;
     $('live').href = url; $('live').textContent = url;
     $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(name0() + '\n' + url);
+    $('outClient').style.display = 'none';
+    $('outClientHas').style.display = 'none';
+    offerClientLink(slug, false);
     slugLocked = true;            /* same URL on every later publish of this page */
     realLocked = realLocked || !!S.real;   /* the choice sticks, like the slug */
     $('out').classList.add('on');
@@ -686,6 +728,16 @@ async function publish() {
 const name0 = () => (S.name || 'الصفحة').trim();
 $('pub').onclick = publish;
 $('pubTop').onclick = publish;
+$('copyClient').onclick = async () => {
+  try { await navigator.clipboard.writeText($('clientLink').href); $('copyClient').textContent = 'اتنسخ ✓'; }
+  catch (e) { $('copyClient').textContent = 'انسخ من اللينك فوق'; }
+  setTimeout(() => { $('copyClient').textContent = 'انسخ لينك التعديل'; }, 1800);
+};
+$('rotateClient').onclick = async () => {
+  if (!confirm('لينك التعديل القديم هيقف ومش هيفتح للعميل. متأكد؟')) return;
+  const slug = (S.slug || '').trim();
+  if (slug) await offerClientLink(slug, true);
+};
 $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText($('live').href); $('copy').textContent = 'تم النسخ ✓'; }
   catch (e) { $('copy').textContent = 'انسخ من الرابط فوق'; }

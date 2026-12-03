@@ -465,7 +465,7 @@ function pageRecord(photoPath) {
 }
 /* one commit per publish, via the Git Data API, so the page, its data and its
    photo all land together and the photo is a real file with no size ceiling */
-async function commitPage(slug, files) {
+async function commitOnce(slug, files) {
   const R = `/repos/${GH_OWNER}/${GH_REPO}`;
   const ref = await api(`${R}/git/ref/heads/main`);
   if (ref.status !== 200 || !ref.body || !ref.body.object) throw new Error('مش لاقي فرع main في المستودع');
@@ -479,8 +479,22 @@ async function commitPage(slug, files) {
   }
   const t = await api(`${R}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: baseTree, tree }) });
   const c = await api(`${R}/git/commits`, { method: 'POST', body: JSON.stringify({ message: 'page: ' + slug, tree: t.body.sha, parents: [head] }) });
-  await api(`${R}/git/refs/heads/main`, { method: 'PATCH', body: JSON.stringify({ sha: c.body.sha, force: true }) });
+  /* no force: if someone else pushed while we were building the commit, this
+     update is rejected instead of silently throwing their commit away */
+  await api(`${R}/git/refs/heads/main`, { method: 'PATCH', body: JSON.stringify({ sha: c.body.sha }) });
   return c.body.sha;
+}
+async function commitPage(slug, files) {
+  let last = null;
+  for (let i = 0; i < 3; i++) {
+    try { return await commitOnce(slug, files); }
+    catch (e) {
+      last = e;
+      if (e.status !== 422 && e.status !== 409) throw e;
+      await new Promise(r => setTimeout(r, 700 * (i + 1)));
+    }
+  }
+  throw new Error('حصل تعارض وقت النشر (' + (last && last.message) + ') — جرّب تنشر تاني.');
 }
 /* after a publish, GitHub Pages sometimes needs a moment (and occasionally a
    second build) before the new path answers. Watch the live URL quietly and
@@ -592,7 +606,10 @@ async function api(path, opts = {}) {
   const r = await fetch('https://api.github.com' + path, { ...opts,
     headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } });
   const body = r.status === 404 ? null : await r.json();
-  if (!r.ok && r.status !== 404) throw new Error(body && body.message ? body.message : ('HTTP ' + r.status));
+  if (!r.ok && r.status !== 404) {
+    const e = new Error(body && body.message ? body.message : ('HTTP ' + r.status));
+    e.status = r.status; throw e;
+  }
   return { status: r.status, body };
 }
 const b64 = s => { const b = new TextEncoder().encode(s); let bin = ''; b.forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
